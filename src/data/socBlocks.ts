@@ -1,5 +1,5 @@
 /**
- * Single source of truth for the camera SoC: colors, labels and die placement.
+ * Single source of truth for the camera ASIC: colors, labels and die placement.
  *
  * Rects are [x, y, width, height] measured from the block diagram, in diagram
  * pixels from the die's top-left corner. The hero draws 1 px as 1 micrometre.

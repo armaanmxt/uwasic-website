@@ -51,7 +51,7 @@ const COPY: { id: StageId; title: string; body: string; action?: ReactNode }[] =
   {
     id: 'camera',
     title: 'Real silicon, built by students.',
-    body: 'Join the Discord, complete the onboarding and pick a project. You do not need a grad-level background.',
+    body: 'UWASIC is a student design team at the University of Waterloo dedicated to exploring the world of ASIC and FPGA development.',
     action: <Button href="#join">Join the team</Button>,
   },
 ]
@@ -162,7 +162,7 @@ function PinnedHero() {
         {/* Keeps the overlay text readable whatever the scene shows behind it. */}
         <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0" />
         {/* The canvas labels are visual only; this is the same content for screen readers. */}
-        <ul className="sr-only" aria-label="Camera SoC blocks">
+        <ul className="sr-only" aria-label="Camera ASIC blocks">
           {SOC_BLOCKS.map((b) => <li key={b.id}>{b.name}: {b.description}</li>)}
         </ul>
         <ul className="sr-only" aria-label="Parts on the board">

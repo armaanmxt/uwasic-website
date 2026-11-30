@@ -55,7 +55,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'camera',
-    name: 'Camera SoC',
+    name: 'Camera ASIC',
     subtitle: 'A digital camera, from scratch',
     status: 'In Progress',
     description:

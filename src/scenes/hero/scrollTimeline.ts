@@ -25,7 +25,7 @@ export const OVERLAY_WINDOWS: Record<StageId, [number, number, number, number]> 
   camera: [0.88, 0.92, 2, 2],
 }
 
-/** The #camera link (from the Camera SoC card) lands here. */
+/** The #camera link (from the Camera ASIC card) lands here. */
 export const CAMERA_ANCHOR = 0.99
 
 /** Order of magnitude shown on the scale rail, as [progress, power of ten in metres]. */

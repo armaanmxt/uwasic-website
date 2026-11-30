@@ -54,7 +54,6 @@ function ProjectCard({ project: p, className, near }: { project: Project; classN
         </p>}
         <h3 className="text-2xl font-medium tracking-tight">{p.name}</h3>
         <p className="mt-1 text-text/85">{p.subtitle}</p>
-        <p className="readout mt-2">{p.readout}</p>
         <p className="mt-4 max-w-[52ch] text-muted">{p.description}</p>
         <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
           {p.links.map((l) => <OptionalLink key={l.label} {...l} />)}

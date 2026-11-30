@@ -2,12 +2,11 @@ import type { ReactNode } from 'react'
 import { Button } from '../components/ui'
 import { CONTACT_EMAIL, DISCORD_URL } from '../data/site'
 
-function Card({ id, audience, title, body, children }: { id?: string; audience: string; title: string; body: string; children: ReactNode }) {
+function Card({ id, audience, title, children }: { id?: string; audience: string; title: string; children: ReactNode }) {
   return (
     <article id={id} data-anchor className="flex flex-col border border-line bg-panel p-6 md:p-9">
       <p className="readout">{audience}</p>
-      <h3 className="mt-4 text-3xl font-medium tracking-tight">{title}</h3>
-      <p className="mt-4 mb-10 max-w-[46ch] text-lg text-muted">{body}</p>
+      <h3 className="mt-4 mb-10 text-3xl font-medium tracking-tight">{title}</h3>
       <div className="mt-auto flex flex-wrap items-center gap-4">{children}</div>
     </article>
   )
@@ -20,10 +19,10 @@ export function GetInvolved() {
         <h2 className="mt-8 mb-12 text-6xl font-semibold tracking-[-0.04em] md:text-9xl">Join UWASIC</h2>
       </div>
       <div className="grid gap-5 md:grid-cols-2">
-        <Card audience="For Students" title="Join the team" body="Join Discord for onboarding and project opportunities.">
+        <Card audience="For Students" title="Join the team">
           <Button href={DISCORD_URL}>Join our Discord →</Button>
         </Card>
-        <Card id="contact" audience="Sponsors & Partners" title="Sponsor the team" body="Support student tapeouts, design tools and team events.">
+        <Card id="contact" audience="For Sponsors & Partners" title="Sponsor the team">
           <Button variant="outline" href={`mailto:${CONTACT_EMAIL}`}>Get in touch →</Button>
         </Card>
       </div>

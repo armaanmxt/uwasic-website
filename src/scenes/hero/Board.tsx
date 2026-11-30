@@ -7,7 +7,7 @@ import { PAD_POSITIONS } from './Die'
 import { merge, offsetPolyline, ribbon, roundedRect, logoGeometry } from './geometry'
 import { heroState } from './heroState'
 import { fade, glow, screenMaterial, solidMaterial, traceMaterial } from './materials'
-import { partLevel, range } from './scrollTimeline'
+import { range } from './scrollTimeline'
 
 /*
  * Everything here is relative to the die centre, in micrometres. The die's
@@ -150,7 +150,7 @@ function Package() {
   )
 }
 
-function Traces({ trace, index }: { trace: Trace; index: number }) {
+function Traces({ trace }: { trace: Trace }) {
   const { geometry, material } = useMemo(() => {
     const block = SOC_BLOCKS.find((b) => b.id === trace.block)!
     const lines = Array.from({ length: trace.lines }, (_, i) =>
@@ -160,7 +160,7 @@ function Traces({ trace, index }: { trace: Trace; index: number }) {
   }, [trace])
   useFrame(({ clock }) => {
     material.uniforms.uTime.value = clock.elapsedTime
-    material.uniforms.uLevel.value = partLevel(heroState.p, index, BOARD_PARTS.length)
+    material.uniforms.uLevel.value = range(heroState.p, 'boardLights')
     material.uniforms.uOpacity.value = range(heroState.p, 'boardIn') * (1 - range(heroState.p, 'solid'))
   })
   return <mesh geometry={geometry} material={material} position={[0, BOARD.top + 30, 0]} renderOrder={2} />
@@ -220,7 +220,7 @@ export function Screen() {
     hinge.current.rotation.x = -Math.PI * t
     ribbonMesh.current.visible = t < 0.9
     screenMat.uniforms.uTime.value = clock.elapsedTime
-    screenMat.uniforms.uOn.value = partLevel(p, 1, BOARD_PARTS.length) * shown
+    screenMat.uniforms.uOn.value = range(p, 'boardLights') * shown
     // Edge-on halfway through the fold, so the picture can turn the right way up unseen.
     screenMat.uniforms.uFlip.value = t > 0.5 ? 1 : 0
     for (const m of [brd.ribbon]) fade(m, shown)
@@ -262,7 +262,7 @@ function Pcb() {
       <mesh geometry={geo.pcb} material={brd.pcb} />
       <lineSegments geometry={geo.rim} material={brd.rim} />
       <Many items={geo.parts} material={brd.passive} />
-      {BOARD_PARTS.flatMap((part, i) => part.traces.map((tr, j) => <Traces key={`${part.id}${j}`} trace={tr} index={i} />))}
+      {BOARD_PARTS.flatMap((part) => part.traces.map((tr, j) => <Traces key={`${part.id}${j}`} trace={tr} />))}
 
       {/* Image sensor */}
       <Box at={[-12500, t + 400, 0]} size={[7000, 800, 7000]} material={brd.dark} />

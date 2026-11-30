@@ -138,7 +138,7 @@ function PinnedHero() {
   const span = SCALE_LABELS[SCALE_LABELS.length - 1].power - first
 
   return (
-    <section ref={section} aria-label="Introduction" className="relative" style={{ height: `${length * 100}svh` }}>
+    <section ref={section} data-intro aria-label="Introduction" className="relative" style={{ height: `${length * 100}svh` }}>
       <div id="camera" data-anchor className="absolute" style={{ top: `calc(${CAMERA_ANCHOR} * (100% - 100svh))`, scrollMarginTop: 0 }} />
       <div ref={sticky} className="sticky top-0 h-svh overflow-hidden">
         <div ref={glow} aria-hidden="true" className="hero-glow absolute inset-0 opacity-0" />

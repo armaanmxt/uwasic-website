@@ -18,31 +18,31 @@ import { HeroPlaceholder } from './HeroPlaceholder'
 // Three.js is a separate chunk, so text and layout never wait for it.
 const HeroScene = lazy(() => import('../scenes/hero/HeroScene'))
 
-const COPY: { id: StageId; title: string; body: string; action?: ReactNode }[] = [
+const COPY: { id: StageId; title: string; body?: string; note?: string; action?: ReactNode }[] = [
   {
     id: 'transistor',
-    title: 'Design Chips. Build the Future.',
-    body: 'UWASIC is a student design team at the University of Waterloo building real silicon, from transistor to tapeout.',
+    title: 'UWASIC',
+    body: 'The University of Waterloo’s student team for ASIC and FPGA design.',
   },
   {
     id: 'cells',
-    title: 'Start with one transistor.',
-    body: 'New members learn how a hardware description becomes a circuit, and how engineers check it in simulation.',
+    title: 'From transistors to logic',
+    body: 'Small groups of transistors form logic gates. Those gates repeat across the chip to build larger circuits.',
   },
   {
     id: 'die',
-    title: 'Two teams: Digital and Analog.',
-    body: 'Digital takes RTL through verification and physical design to an ASIC or FPGA. Analog designs, simulates and lays out its own circuits, transistor by transistor.',
+    title: 'Inside the chip',
+    body: 'The blocks you see each have a job, from processing data to controlling how it moves through the chip.',
   },
   {
     id: 'board',
-    title: 'Many projects, one team.',
-    body: 'Serial links, analog computing, ray tracing, 10G Ethernet, imaging, cryptography, a game in silicon. You choose what to work on.',
+    title: 'Connecting the chip',
+    body: 'Once the chip is packaged and mounted on a board, it can send and receive signals from other components.',
   },
   {
     id: 'camera',
-    title: 'Real silicon, built by students.',
-    body: 'UWASIC is a student design team at the University of Waterloo dedicated to exploring the world of ASIC and FPGA development.',
+    title: 'Explore UWASIC',
+    note: 'Current project · Camera ASIC',
     action: <Button href="#join">Join the team</Button>,
   },
 ]
@@ -60,7 +60,8 @@ function StageText({ stage }: { stage: (typeof COPY)[number] }) {
       >
         {stage.title}
       </Title>
-      <p className="mt-5 max-w-[46ch] text-lg text-muted">{stage.body}</p>
+      {stage.body && <p className="mt-5 max-w-[46ch] text-lg text-muted">{stage.body}</p>}
+      {stage.note && <p className="readout mt-4">{stage.note}</p>}
     </>
   )
 }

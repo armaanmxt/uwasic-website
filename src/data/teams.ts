@@ -11,7 +11,7 @@ export const TEAMS: Team[] = [
   {
     id: 'digital',
     name: 'Digital',
-    summary: 'Describe hardware in RTL, prove it works, and take it all the way to an ASIC layout or a working FPGA.',
+    summary: 'Design and verify digital logic for ASICs and FPGAs.',
     work: [
       'Write RTL for datapaths, controllers and interfaces',
       'Verify designs with cocotb testbenches',
@@ -24,7 +24,7 @@ export const TEAMS: Team[] = [
   {
     id: 'analog',
     name: 'Analog',
-    summary: 'Design analog circuits at the transistor level, simulate them, and draw their layouts.',
+    summary: 'Design and simulate analog circuits at the transistor level, then create their physical layouts.',
     work: [
       'Choose topologies and size transistors',
       'Simulate device models and amplifiers',

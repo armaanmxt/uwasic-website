@@ -5,7 +5,6 @@ import { hasWebGL } from '../lib/hasWebGL'
 import { heroProgress } from '../lib/heroProgress'
 import { useMediaQuery, useReducedMotion } from '../lib/useMediaQuery'
 import {
-  CAMERA_ANCHOR,
   HERO_LENGTH,
   overlayOpacity,
   range,
@@ -56,7 +55,7 @@ function StaticHero() {
   return (
     <section aria-label="Introduction" className="wrap pt-14">
       {COPY.map((s) => (
-        <div key={s.id} id={s.id === 'camera' ? 'camera' : undefined} className="max-w-3xl border-b border-line py-16">
+        <div key={s.id} className="max-w-3xl border-b border-line py-16">
           <div>
             <StageText stage={s} />
             {s.action && <div className="mt-8">{s.action}</div>}
@@ -125,7 +124,6 @@ function PinnedHero() {
 
   return (
     <section ref={section} data-intro aria-label="Introduction" className="relative" style={{ height: `${length * 100}svh` }}>
-      <div id="camera" data-anchor className="absolute" style={{ top: `calc(${CAMERA_ANCHOR} * (100% - 100svh))`, scrollMarginTop: 0 }} />
       <div ref={sticky} className="sticky top-0 h-svh overflow-hidden">
         <div ref={glow} aria-hidden="true" className="hero-glow absolute inset-0 opacity-0" />
         {webgl ? (

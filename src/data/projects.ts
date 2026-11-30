@@ -1,4 +1,7 @@
-/** Add a project by appending an entry. `href: null` renders a visible TODO tag. */
+/**
+ * Cards appear in this order: in-progress projects first, then earlier-stage
+ * or unconfirmed ones, then finished ones. `href: null` renders a visible TODO tag.
+ */
 export interface Project {
   id: string
   name: string
@@ -27,17 +30,6 @@ export const PROJECTS: Project[] = [
     links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/TinyTracer' }],
   },
   {
-    id: 'ethernet',
-    name: '10G Ethernet PCS',
-    subtitle: 'The physical layer of our 10G Ethernet parser',
-    status: null, // TODO
-    description:
-      'The physical coding sublayer for a 10G Ethernet design. On the receive side, a gearbox, block sync, descrambler and 64b/66b decoder recover the data before frame and IP parsing begin.',
-    readout: '10 Gb/s target · 64b/66b',
-    accent: '#DDF5F1',
-    links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/10G-Ethernet-Parser' }],
-  },
-  {
     id: 'pam4',
     name: 'PAM4 SerDes',
     subtitle: 'A serial link with two bits per symbol',
@@ -49,6 +41,20 @@ export const PROJECTS: Project[] = [
     links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/PAM4SerDes' }],
   },
   {
+    id: 'camera',
+    name: 'Camera ASIC',
+    subtitle: 'A digital camera, from scratch',
+    status: 'In Progress',
+    description:
+      'A chip design for a handheld camera. It takes raw pixels from an image sensor, reconstructs the color, drives a live preview, and moves the full frame to memory when you take a shot.',
+    readout: '11 blocks, 1 planned · RISC-V core',
+    accent: '#FF5A4F',
+    links: [
+      { label: 'See it in the intro', href: '#camera' },
+      { label: 'Source', href: null },
+    ],
+  },
+  {
     id: 'mvm',
     name: 'Matrix-Vector Multiplier',
     subtitle: 'Multiplying a matrix with currents',
@@ -58,6 +64,17 @@ export const PROJECTS: Project[] = [
     readout: 'SKY130 · analog core, digital control',
     accent: '#FFF9C8',
     links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/Matrix-Vector-Multiplier' }],
+  },
+  {
+    id: 'ethernet',
+    name: '10G Ethernet PCS',
+    subtitle: 'The physical layer of our 10G Ethernet parser',
+    status: null, // TODO
+    description:
+      'The physical coding sublayer for a 10G Ethernet design. On the receive side, a gearbox, block sync, descrambler and 64b/66b decoder recover the data before frame and IP parsing begin.',
+    readout: '10 Gb/s target · 64b/66b',
+    accent: '#DDF5F1',
+    links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/10G-Ethernet-Parser' }],
   },
   {
     id: 'dino',
@@ -75,19 +92,5 @@ export const PROJECTS: Project[] = [
     ],
     embed: 'dino-sim/index.html',
     poster: 'dino.webp',
-  },
-  {
-    id: 'camera',
-    name: 'Camera ASIC',
-    subtitle: 'A digital camera, from scratch',
-    status: 'In Progress',
-    description:
-      'A chip design for a handheld camera. It takes raw pixels from an image sensor, reconstructs the color, drives a live preview, and moves the full frame to memory when you take a shot.',
-    readout: '11 blocks, 1 planned · RISC-V core',
-    accent: '#FF5A4F',
-    links: [
-      { label: 'See it in the intro', href: '#camera' },
-      { label: 'Source', href: null },
-    ],
   },
 ]

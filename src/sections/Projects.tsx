@@ -46,7 +46,7 @@ function Embed({ project: p, near }: { project: Project; near: boolean }) {
 function ProjectCard({ project: p, near, wide }: { project: Project; near: boolean; wide: boolean }) {
   const Diagram = DIAGRAMS[p.id]
   return (
-    <li className={`ticks flex flex-col border border-line bg-panel ${wide ? 'lg:col-span-2 lg:flex-row' : ''}`}>
+    <li className={`flex flex-col border border-line bg-panel ${wide ? 'lg:col-span-2 lg:flex-row' : ''}`}>
       {(Diagram || p.embed) && <div className={`relative flex h-64 items-center justify-center overflow-hidden border-b border-line md:aspect-[602/313] md:h-auto ${wide ? 'lg:w-1/2 lg:shrink-0 lg:self-start lg:border-r' : ''}`}>
         {Diagram ? <Diagram /> : <Embed project={p} near={near} />}
       </div>}

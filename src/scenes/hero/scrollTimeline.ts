@@ -123,8 +123,6 @@ export const RANGES = {
   rise: [0.33, 0.39],
   /** Individual cells melt into the slab tops. */
   cellsOut: [0.36, 0.4],
-  /** Sensor-to-screen pulses draw in. */
-  dataPath: [0.39, 0.42],
   /** Each block is highlighted in turn across this window. */
   blockTour: [0.42, 0.59],
   /** Package and leads rise under the die. */

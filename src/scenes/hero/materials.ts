@@ -196,27 +196,6 @@ export function slabMaterial(color: THREE.Color, size: [number, number], planned
   })
 }
 
-/** Pulses running along a tube's length (uv.x). */
-export function pulseMaterial(color: THREE.Color) {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    uniforms: { uColor: { value: color }, uTime: { value: 0 }, uDraw: { value: 0 } },
-    vertexShader: /* glsl */ `
-      varying vec2 vUv;
-      void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: /* glsl */ `
-      uniform vec3 uColor; uniform float uTime, uDraw; varying vec2 vUv;
-      void main() {
-        if (vUv.x > uDraw) discard;
-        float t = fract(vUv.x * 3.0 - uTime * 0.45);
-        float pulse = smoothstep(0.55, 1.0, t);
-        gl_FragColor = vec4(uColor * (0.5 + 2.2 * pulse), 0.35 + 0.65 * pulse);
-        #include <colorspace_fragment>
-      }`,
-  })
-}
-
 /** Board trace: dim copper until lit, then pulses in the signal's direction. */
 export function traceMaterial(color: THREE.Color, flow: 'in' | 'out' | 'both') {
   return new THREE.ShaderMaterial({

@@ -1,9 +1,9 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { blockWorld, DIE, DIE_CENTER, DIE_ORIGIN, SOC_BLOCKS, type SocBlock } from '../../data/socBlocks'
+import { blockWorld, DIE, DIE_CENTER, SOC_BLOCKS, type SocBlock } from '../../data/socBlocks'
 import { heroState } from './heroState'
-import { glow, pulseMaterial, slabMaterial, solidMaterial } from './materials'
+import { glow, slabMaterial, solidMaterial } from './materials'
 import { range } from './scrollTimeline'
 
 export const SLAB_HEIGHT = 16
@@ -87,35 +87,6 @@ for (let i = 0; i < PADS_Z; i++) {
 const padMatrices = () =>
   PAD_POSITIONS.map(([x, z]) => new THREE.Matrix4().makeScale(15, 2.4, 15).setPosition(x + DIE_CENTER.x, 1.2, z + DIE_CENTER.z))
 
-/** Sensor data's route: Pixel Capture, ISP, Display, then off the top of the die. */
-function DataPath() {
-  const mesh = useRef<THREE.Mesh>(null)
-  const { geometry, material } = useMemo(() => {
-    const at = (id: string) => blockWorld(SOC_BLOCKS.find((b) => b.id === id)!)
-    const y = SLAB_HEIGHT + 4
-    const [pixel, isp, display] = ['pixel', 'isp', 'display'].map(at)
-    const path = new THREE.CurvePath<THREE.Vector3>()
-    const pts = [
-      new THREE.Vector3(pixel.x, y, pixel.z),
-      new THREE.Vector3(isp.x, y, isp.z),
-      new THREE.Vector3(isp.x, y, display.z),
-      new THREE.Vector3(isp.x, y, -DIE_ORIGIN.y - 60),
-    ]
-    for (let i = 1; i < pts.length; i++) path.add(new THREE.LineCurve3(pts[i - 1], pts[i]))
-    return {
-      geometry: new THREE.TubeGeometry(path, 240, 2, 8),
-      material: pulseMaterial(new THREE.Color('#6ff0da')),
-    }
-  }, [])
-  useFrame(({ clock }) => {
-    const draw = range(heroState.p, 'dataPath')
-    if (mesh.current) mesh.current.visible = draw > 0
-    material.uniforms.uDraw.value = draw
-    material.uniforms.uTime.value = clock.elapsedTime
-  })
-  return <mesh ref={mesh} geometry={geometry} material={material} renderOrder={6} />
-}
-
 export function Die() {
   const pads = useRef<THREE.InstancedMesh>(null)
   const base = useRef<THREE.Mesh>(null)
@@ -147,7 +118,6 @@ export function Die() {
         frustumCulled={false}
       />
       {SOC_BLOCKS.map((b) => <Slab key={b.id} block={b} />)}
-      <DataPath />
     </group>
   )
 }

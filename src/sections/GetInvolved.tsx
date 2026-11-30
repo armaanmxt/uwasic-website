@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Button, LinkOrTodo, Todo } from '../components/ui'
+import { Button, OptionalLink } from '../components/ui'
 import { CONTACT_EMAIL, DISCORD_URL, ONBOARDING_URL } from '../data/site'
 
 function Card({ id, audience, title, body, children }: { id?: string; audience: string; title: string; body: string; children: ReactNode }) {
@@ -25,13 +25,13 @@ export function GetInvolved() {
       <div className="grid gap-5 md:grid-cols-2">
         <Card audience="For Students" title="Join the team" body="Join our Discord, complete the onboarding, and pick a project to work on.">
           <Button href={DISCORD_URL}>Join our Discord →</Button>
-          <LinkOrTodo href={ONBOARDING_URL} label="Read the onboarding guide" />
+          <OptionalLink href={ONBOARDING_URL} label="Read the onboarding guide" />
         </Card>
         <Card id="contact" audience="Sponsors & Partners" title="Work with us" body="Help us put student designs on silicon. We welcome sponsors for tapeouts, tools and events.">
-          <Button variant="outline" href={`mailto:${CONTACT_EMAIL ?? 'todo@example.com'}`}>Get in touch →</Button>
-          {!CONTACT_EMAIL && <Todo>email</Todo>}
+          <Button variant="outline" href={`mailto:${CONTACT_EMAIL}`}>Get in touch →</Button>
         </Card>
       </div>
     </section>
   )
 }
+

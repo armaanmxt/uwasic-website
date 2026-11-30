@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react'
-import { LinkOrTodo, Section, SectionHeader, Todo } from '../components/ui'
+import { OptionalLink, Section, SectionHeader } from '../components/ui'
 import { PROJECTS, type Project } from '../data/projects'
 import { CameraDiagram } from '../diagrams/CameraDiagram'
 import { EthernetDiagram } from '../diagrams/EthernetDiagram'
@@ -44,22 +44,20 @@ function ProjectCard({ project: p, className, near }: { project: Project; classN
   const Diagram = DIAGRAMS[p.id]
   return (
     <li className={`ticks flex flex-col border border-line bg-panel ${className}`}>
-      <div className="relative flex h-64 items-center justify-center overflow-hidden border-b border-line md:aspect-[602/313] md:h-auto">
-        {Diagram ? <Diagram /> : p.embed ? <Embed project={p} near={near} /> : (
-          <Todo>diagram</Todo>
-        )}
-      </div>
+      {(Diagram || p.embed) && <div className="relative flex h-64 items-center justify-center overflow-hidden border-b border-line md:aspect-[602/313] md:h-auto">
+        {Diagram ? <Diagram /> : <Embed project={p} near={near} />}
+      </div>}
       <div className="flex grow flex-col p-6">
-        <p className="flex items-center gap-2 font-mono text-xs text-text">
+        {p.status && <p className="mb-4 flex items-center gap-2 font-mono text-xs text-text">
           <span className="size-2 shrink-0" style={{ background: p.accent }} />
-          {p.status ?? <Todo>status</Todo>}
-        </p>
-        <h3 className="mt-4 text-2xl font-medium tracking-tight">{p.name}</h3>
+          {p.status}
+        </p>}
+        <h3 className="text-2xl font-medium tracking-tight">{p.name}</h3>
         <p className="mt-1 text-text/85">{p.subtitle}</p>
         <p className="readout mt-2">{p.readout}</p>
         <p className="mt-4 max-w-[52ch] text-muted">{p.description}</p>
         <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
-          {p.links.map((l) => <LinkOrTodo key={l.label} {...l} />)}
+          {p.links.map((l) => <OptionalLink key={l.label} {...l} />)}
         </div>
       </div>
     </li>
@@ -95,3 +93,4 @@ export function Projects() {
     </Section>
   )
 }
+

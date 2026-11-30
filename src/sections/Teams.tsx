@@ -21,7 +21,7 @@ export function Teams() {
       </SectionHeader>
       <div className="grid gap-5 md:grid-cols-2">
         {TEAMS.map((t) => (
-          <article key={t.id} className="ticks border border-line bg-panel p-6 md:p-9">
+          <article key={t.id} className="border border-line bg-panel p-6 md:p-9">
             <svg viewBox="0 0 400 64" preserveAspectRatio="none" className="mb-8 h-16 w-full" aria-hidden="true">
               {TRACES[t.id].map((d, i) => (
                 <path key={d} d={d} fill="none" stroke={i ? t.accent : 'var(--color-line-strong)'} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />

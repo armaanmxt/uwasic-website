@@ -143,6 +143,8 @@ export const RANGES = {
   solid: [0.8389, 0.8622],
   /** Easter egg: from here the camera faces you and its shutter button works. */
   shutter: [0.9756, 0.9822],
+  /** The "upcoming projects" note beside the camera fades in. */
+  cameraCallout: [0.8389, 0.8833],
   /** Backlight behind the finished camera. */
   glow: [0.8444, 0.9111],
 } as const

@@ -107,7 +107,7 @@ function PinnedHero() {
           joinAction.current.style.visibility = reveal > 0.95 ? 'visible' : 'hidden'
         }
         if (cameraCallout.current) {
-          const opacity = Math.max(0, Math.min(1, (p - 0.855) / 0.04))
+          const opacity = range(p, 'cameraCallout')
           cameraCallout.current.style.opacity = String(opacity)
           cameraCallout.current.style.visibility = opacity > 0 ? 'visible' : 'hidden'
         }
@@ -116,7 +116,7 @@ function PinnedHero() {
         }
         if (glow.current) glow.current.style.opacity = String(range(p, 'glow'))
         if (hint.current) {
-          hint.current.style.opacity = String(Math.max(0, 1 - p / 0.06))
+          hint.current.style.opacity = String(1 - range(p, 'scrollHint'))
         }
       }),
     [],

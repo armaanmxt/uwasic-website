@@ -4,6 +4,6 @@ export const heroState = {
   p: 0,
   dist: 1,
   hovered: null as string | null,
-  /** Block to highlight and label: hover wins over the scroll tour. */
+  /** Block to highlight and label: the hovered one. */
   active: null as string | null,
 }

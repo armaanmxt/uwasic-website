@@ -7,34 +7,34 @@
  * Total scroll length of the hero, in viewport heights. The last one is spent
  * scrolling it off screen, so the animation runs over one less than this.
  */
-export const HERO_LENGTH = { desktop: 11.5, mobile: 7.75 }
+export const HERO_LENGTH = { desktop: 10.02, mobile: 6.81 }
 
 export const STAGES = {
-  transistor: { start: 0, end: 0.15 },
-  cells: { start: 0.15, end: 0.35 },
-  die: { start: 0.35, end: 0.6 },
-  board: { start: 0.6, end: 0.85 },
-  camera: { start: 0.85, end: 1 },
+  transistor: { start: 0, end: 0.1746 },
+  cells: { start: 0.1746, end: 0.4072 },
+  die: { start: 0.4072, end: 0.5818 },
+  board: { start: 0.5818, end: 0.8254 },
+  camera: { start: 0.8254, end: 1 },
 } as const
 
 export type StageId = keyof typeof STAGES
 
 /** Overlay text fade window: [fade in from, fully in, start fading, gone]. */
 export const OVERLAY_WINDOWS: Record<StageId, [number, number, number, number]> = {
-  transistor: [-1, -1, 0.1, 0.145],
-  cells: [0.165, 0.2, 0.3, 0.34],
-  die: [0.36, 0.4, 0.55, 0.59],
-  board: [0.62, 0.66, 0.79, 0.83],
-  camera: [0.88, 0.92, 2, 2],
+  transistor: [-1, -1, 0.1163, 0.1687],
+  cells: [0.1919, 0.2327, 0.349, 0.3956],
+  die: [0.4188, 0.4653, 0.5509, 0.5701],
+  board: [0.605, 0.6515, 0.763, 0.8022],
+  camera: [0.8604, 0.9069, 2, 2],
 }
 
 /** Order of magnitude for the no-WebGL illustration, as [progress, power of ten in metres]. */
 export const SCALE_KEYS: [number, number][] = [
   [0, -7],
-  [0.2, -6],
-  [0.4, -3],
-  [0.74, -2],
-  [0.87, -1],
+  [0.2327, -6],
+  [0.4653, -3],
+  [0.741, -2],
+  [0.8488, -1],
   [1, -1],
 ]
 
@@ -90,62 +90,65 @@ export interface CameraKey {
 
 export const CAMERA_KEYS: CameraKey[] = [
   { name: 'macro', p: 0, dist: 3.5, polar: 64, azimuth: 30, focus: 0 },
-  { name: 'macroDrift', p: 0.11, dist: 3.7, polar: 60, azimuth: 14, focus: 0 },
-  { name: 'neighbours', p: 0.17, dist: 10, polar: 34, azimuth: 4, focus: 0 },
-  { name: 'cellRows', p: 0.23, dist: 42, polar: 36, azimuth: -6, focus: 0 },
-  { name: 'seaOfCells', p: 0.29, dist: 300, polar: 36, azimuth: -6, focus: 0.1 },
-  { name: 'cluster', p: 0.35, dist: 1350, polar: 22, azimuth: -2, focus: 0.85 },
-  { name: 'topDown', p: 0.39, dist: 1950, polar: 1, azimuth: 0, focus: 1 },
-  { name: 'tilt', p: 0.46, dist: 2050, polar: 46, azimuth: -22, focus: 1 },
-  { name: 'orbit', p: 0.6, dist: 2050, polar: 48, azimuth: 14, focus: 1 },
-  { name: 'package', p: 0.66, dist: 10500, polar: 40, azimuth: 10, focus: 1 },
-  { name: 'board', p: 0.735, dist: 122000, polar: 30, azimuth: 0, focus: 1, panZ: -7500 },
-  { name: 'boardTour', p: 0.81, dist: 124000, polar: 38, azimuth: -12, focus: 1, panZ: -7500 },
-  { name: 'slideIn', p: 0.86, dist: 138000, polar: 48, azimuth: -14, focus: 1, panZ: -2000 },
-  { name: 'rear', p: 0.915, dist: 160000, polar: 76, azimuth: 0, focus: 1 },
-  { name: 'hero', p: 0.985, dist: 156000, polar: 76, azimuth: 0, focus: 1 },
+  { name: 'macroDrift', p: 0.128, dist: 3.7, polar: 60, azimuth: 14, focus: 0 },
+  { name: 'neighbours', p: 0.1978, dist: 10, polar: 34, azimuth: 4, focus: 0 },
+  { name: 'cellRows', p: 0.2676, dist: 42, polar: 36, azimuth: -6, focus: 0 },
+  { name: 'seaOfCells', p: 0.3374, dist: 300, polar: 36, azimuth: -6, focus: 0.1 },
+  { name: 'cluster', p: 0.4072, dist: 1350, polar: 22, azimuth: -2, focus: 0.85 },
+  { name: 'topDown', p: 0.4537, dist: 1950, polar: 1, azimuth: 0, focus: 1 },
+  { name: 'tilt', p: 0.5079, dist: 2050, polar: 46, azimuth: -14, focus: 1 },
+  { name: 'orbit', p: 0.5818, dist: 2050, polar: 48, azimuth: 8, focus: 1 },
+  { name: 'package', p: 0.6515, dist: 10500, polar: 40, azimuth: 10, focus: 1 },
+  { name: 'board', p: 0.7388, dist: 122000, polar: 30, azimuth: 0, focus: 1, panZ: -7500 },
+  { name: 'boardTour', p: 0.779, dist: 124000, polar: 38, azimuth: -12, focus: 1, panZ: -7500 },
+  { name: 'slideIn', p: 0.8371, dist: 138000, polar: 48, azimuth: -14, focus: 1, panZ: -2000 },
+  { name: 'rear', p: 0.9012, dist: 160000, polar: 76, azimuth: 0, focus: 1 },
+  { name: 'hero', p: 0.9825, dist: 156000, polar: 76, azimuth: 0, focus: 1 },
   { name: 'end', p: 1, dist: 156000, polar: 76, azimuth: 0, focus: 1 },
 ]
 
 /** Named [start, end] windows, each mapped to 0 to 1 by `range()`. */
 export const RANGES = {
+  /** The "Scroll" hint fades out. */
+  scrollHint: [0, 0.0691],
   /** Cutaway annotations fade out. */
-  macroNotesOut: [0.08, 0.12],
+  macroNotesOut: [0.0931, 0.1396],
   /** Silicon surface closes over the cutaway. */
-  ground: [0.1, 0.16],
+  ground: [0.1163, 0.1862],
   /** Transistors and cells appear outward from the hero transistor. */
-  reveal: [0.1, 0.3],
+  reveal: [0.1163, 0.349],
   /** Modelled transistors hand over to the cell shader. */
-  transistorsToCells: [0.2, 0.235],
+  transistorsToCells: [0.2327, 0.2734],
   /** Block colors sweep outward and the gaps between blocks clear. */
-  tint: [0.28, 0.36],
+  tint: [0.3258, 0.4188],
   /** Blocks rise into slabs; pads appear. */
-  rise: [0.33, 0.39],
+  rise: [0.384, 0.4537],
   /** Individual cells melt into the slab tops. */
-  cellsOut: [0.36, 0.4],
-  /** Each block is highlighted in turn across this window. */
-  blockTour: [0.42, 0.59],
+  cellsOut: [0.4188, 0.4653],
+  /** Names appear printed on the blocks. */
+  blockNames: [0.4305, 0.4771],
   /** Package and leads rise under the die. */
-  packageIn: [0.595, 0.635],
+  packageIn: [0.5759, 0.6224],
   /** Bond wires grow from die pads to leads. */
-  bondWires: [0.625, 0.655],
+  bondWires: [0.6108, 0.6458],
   /** Package lid closes over the die. */
-  lid: [0.665, 0.69],
+  lid: [0.6574, 0.6865],
   /** Board appears under the package. */
-  boardIn: [0.655, 0.685],
-  /** Parts are labelled and their traces light, one after another. */
-  partTour: [0.71, 0.8],
-  partLabelsOut: [0.8, 0.82],
+  boardIn: [0.6458, 0.6806],
+  /** Every trace on the board lights up together, and the screen turns on. */
+  boardLights: [0.733, 0.7673],
   /** Screen folds behind the board on its ribbon. */
-  screenFold: [0.8, 0.838],
+  screenFold: [0.7673, 0.8115],
   /** Board slides into the camera body. */
-  slideIn: [0.805, 0.852],
+  slideIn: [0.7731, 0.8279],
   /** Body turns from x-ray to solid. */
-  solid: [0.855, 0.876],
+  solid: [0.8313, 0.8557],
   /** Easter egg: from here the camera faces you and its shutter button works. */
-  shutter: [0.978, 0.984],
+  shutter: [0.9745, 0.9814],
+  /** The "upcoming projects" note beside the camera fades in. */
+  cameraCallout: [0.8313, 0.8778],
   /** Backlight behind the finished camera. */
-  glow: [0.86, 0.92],
+  glow: [0.8371, 0.9069],
 } as const
 
 export const range = (p: number, id: keyof typeof RANGES) => {
@@ -153,35 +156,16 @@ export const range = (p: number, id: keyof typeof RANGES) => {
   return clamp01((p - a) / (b - a))
 }
 
-/** Order of the block tour, following an image through the chip. */
-export const BLOCK_TOUR = ['pixel', 'isp', 'display', 'jpeg', 'bus', 'cpu', 'emc', 'i2c', 'gpio', 'sd', 'debug', 'clk']
-
-/** Block highlighted at this progress, or null outside the tour. */
-export function tourBlock(p: number) {
-  const [a, b] = RANGES.blockTour
-  if (p < a || p >= b) return null
-  return BLOCK_TOUR[Math.floor(((p - a) / (b - a)) * BLOCK_TOUR.length)]
-}
-
-/** How lit each board trace is, 0 to 1, as the part tour passes it. */
-export const partLevel = (p: number, index: number, count: number) => clamp01(range(p, 'partTour') * count - index)
-
-/** Index of the part being introduced, or -1. */
-export function tourPart(p: number, count: number) {
-  const t = range(p, 'partTour')
-  return t > 0 && t < 1 ? Math.floor(t * count) : -1
-}
-
 /**
  * Orientation of the whole product in degrees. Pitch 90 stands the camera up
  * with its lens facing the viewer; yaw then turns it like a turntable.
  */
 export const POSE_KEYS = [
-  { name: 'flat', p: 0.6, pitch: 0, yaw: 0 },
-  { name: 'assembled', p: 0.868, pitch: 0, yaw: 0 },
-  { name: 'rear', p: 0.915, pitch: 90, yaw: 150 },
-  { name: 'rearHold', p: 0.94, pitch: 90, yaw: 168 },
-  { name: 'hero', p: 0.985, pitch: 90, yaw: 333 },
+  { name: 'flat', p: 0.5818, pitch: 0, yaw: 0 },
+  { name: 'assembled', p: 0.8464, pitch: 0, yaw: 0 },
+  { name: 'rear', p: 0.9012, pitch: 90, yaw: 150 },
+  { name: 'rearHold', p: 0.9302, pitch: 90, yaw: 168 },
+  { name: 'hero', p: 0.9825, pitch: 90, yaw: 333 },
   { name: 'end', p: 1, pitch: 90, yaw: 336 },
 ]
 

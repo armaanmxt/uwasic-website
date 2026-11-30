@@ -21,25 +21,28 @@ interface BoxProps {
   /** A unit that holds other boxes: fainter, with its label along the top. */
   group?: boolean
   dashed?: boolean
+  size?: number
 }
 
-export function Box({ at: [x, y, w, h], color, label, group, dashed }: BoxProps) {
+export function Box({ at: [x, y, w, h], color, label, group, dashed, size = 14 }: BoxProps) {
+  const lines = label?.split('\n') ?? []
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} fill={color} fillOpacity={group ? 0.07 : 0.16} stroke={color} strokeOpacity={group ? 0.55 : 0.8} strokeDasharray={dashed ? '5 4' : undefined} />
-      {label && (
+      {lines.map((line, i) => (
         <text
+          key={line}
           x={x + w / 2}
-          y={group ? y + 18 : y + h / 2}
+          y={group ? y + 18 : y + h / 2 + (i - (lines.length - 1) / 2) * (size + 2)}
           fill={group ? color : 'var(--color-text)'}
-          fontSize={14}
+          fontSize={size}
           fontWeight={group ? 500 : 400}
           textAnchor="middle"
           dominantBaseline={group ? undefined : 'central'}
         >
-          {label}
+          {line}
         </text>
-      )}
+      ))}
     </g>
   )
 }

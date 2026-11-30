@@ -7,8 +7,7 @@ export const CONTACT_EMAIL: string | null = null
 
 export const SOCIALS: { label: string; href: string | null }[] = [
   { label: 'GitHub', href: 'https://github.com/UW-ASIC' },
-  { label: 'LinkedIn', href: null }, // TODO
-  { label: 'Instagram', href: null }, // TODO
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/uwasic/posts/?feedView=all' },
   { label: 'Discord', href: DISCORD_URL },
 ]
 

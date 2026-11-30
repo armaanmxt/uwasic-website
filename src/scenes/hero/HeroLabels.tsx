@@ -6,18 +6,7 @@ import { SLAB_HEIGHT } from './Die'
 import { heroState } from './heroState'
 import { partLevel, range, tourPart } from './scrollTimeline'
 
-/** Readouts beside the transistor. `at` is in micrometres, `by` in pixels. Only notes with `mobileBy` show on phones. */
-const NOTES: { text: string; at: [number, number, number]; by: [number, number]; mobileBy?: [number, number] }[] = [
-  { text: 'gate, poly-Si', at: [0, 0.16, 0.1], by: [-60, -150], mobileBy: [-35, -85] },
-  { text: 'M1 · W=0.42µm L=0.15µm', at: [0.25, 0.36, 0.05], by: [40, -95], mobileBy: [-10, -110] },
-  { text: 'gate oxide', at: [0.075, 0.007, 0.215], by: [190, 30] },
-  { text: 'source, n+', at: [-0.3, -0.06, 0.217], by: [-190, -40] },
-  { text: 'drain, n+', at: [0.3, -0.06, 0.217], by: [110, 85], mobileBy: [10, 80] },
-  { text: 'p-substrate', at: [0.05, -0.38, 0.217], by: [90, 90] },
-]
-
 const dom = {
-  notes: [] as (HTMLDivElement | null)[],
   parts: [] as (HTMLDivElement | null)[],
   block: null as HTMLDivElement | null,
   line: null as SVGLineElement | null,
@@ -40,21 +29,6 @@ function Leader({ to, ref }: { to?: [number, number]; ref?: (el: SVGLineElement 
 export function HeroLabels({ mobile }: { mobile: boolean }) {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {NOTES.map((n, i) => {
-        const by = mobile ? n.mobileBy : n.by
-        if (!by) return null
-        return (
-          <div key={n.text} ref={(el) => { dom.notes[i] = el }} className="absolute top-0 left-0 opacity-0">
-            <Leader to={by} />
-            <span
-              className={`readout absolute bg-ink/80 px-1.5 whitespace-nowrap text-text! ${by[0] < 0 ? '-translate-x-full' : ''} -translate-y-1/2`}
-              style={{ left: by[0], top: by[1] }}
-            >
-              {n.text}
-            </span>
-          </div>
-        )
-      })}
       {!mobile && BOARD_PARTS.map((b, i) => (
         <div key={b.id} ref={(el) => { dom.parts[i] = el }} className="absolute top-0 left-0 opacity-0">
           <Leader to={[0, -30]} />
@@ -89,16 +63,6 @@ export function LabelProjector() {
       v.set(x, y, z).project(camera)
       return [((v.x + 1) / 2) * size.width, ((1 - v.y) / 2) * size.height] as const
     }
-
-    const fade = 1 - range(p, 'macroNotesOut')
-    NOTES.forEach((n, i) => {
-      const el = dom.notes[i]
-      if (!el) return
-      el.style.opacity = String(fade)
-      if (fade === 0) return
-      const [x, y] = project(...n.at)
-      el.style.transform = `translate(${x}px, ${y}px)`
-    })
 
     const labelsOut = 1 - range(p, 'partLabelsOut')
     BOARD_PARTS.forEach((b, i) => {

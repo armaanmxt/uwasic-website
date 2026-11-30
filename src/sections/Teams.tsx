@@ -16,9 +16,7 @@ const TRACES: Record<Team['id'], string[]> = {
 export function Teams() {
   return (
     <Section id="teams">
-      <SectionHeader title="Teams">
-        Pick the side that interests you, or learn both.
-      </SectionHeader>
+      <SectionHeader title="Teams" />
       <div className="grid gap-5 md:grid-cols-2">
         {TEAMS.map((t) => (
           <article key={t.id} className="border border-line bg-panel p-6 md:p-9">
@@ -29,11 +27,11 @@ export function Teams() {
             </svg>
             <h3 className="text-3xl font-medium tracking-tight" style={{ color: t.accent }}>{t.name}</h3>
             <p className="mt-3 text-lg">{t.summary}</p>
-            <h4 className="readout mt-8 mb-1">What you work on</h4>
+            <h4 className="readout mt-8 mb-1">Design work</h4>
             <ul>
               {t.work.map((w) => <li key={w} className="border-b border-line py-2.5 text-muted">{w}</li>)}
             </ul>
-            <h4 className="readout mt-8 mb-3">Tools you learn</h4>
+            <h4 className="readout mt-8 mb-3">Tools</h4>
             <ul className="flex flex-wrap gap-2">
               {t.tools.map((x) => <li key={x} className="border border-line-strong px-2.5 py-1 font-mono text-xs">{x}</li>)}
             </ul>

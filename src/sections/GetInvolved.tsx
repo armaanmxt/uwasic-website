@@ -21,10 +21,10 @@ export function GetInvolved() {
         <h2 className="mt-8 mb-12 text-6xl font-semibold tracking-[-0.04em] md:text-9xl">Join UWASIC</h2>
       </div>
       <div className="grid gap-5 md:grid-cols-2">
-        <Card audience="For Students" title="Join the team" body="Join our Discord, complete the onboarding, and pick a project to work on.">
+        <Card audience="For Students" title="Join the team" body="Join Discord for onboarding and project opportunities.">
           <Button href={DISCORD_URL}>Join our Discord →</Button>
         </Card>
-        <Card id="contact" audience="Sponsors & Partners" title="Work with us" body="Help us put student designs on silicon. We welcome sponsors for tapeouts, tools and events.">
+        <Card id="contact" audience="Sponsors & Partners" title="Sponsor the team" body="Support student tapeouts, design tools and team events.">
           <Button variant="outline" href={`mailto:${CONTACT_EMAIL}`}>Get in touch →</Button>
         </Card>
       </div>

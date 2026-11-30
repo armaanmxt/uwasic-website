@@ -105,9 +105,7 @@ export function Projects() {
 
   return (
     <Section id="projects">
-      <SectionHeader title="Projects">
-        What we are designing now, and what has already gone to the fab.
-      </SectionHeader>
+      <SectionHeader title="Projects" />
       <div ref={list}>
         {GROUPS.map((id) => <ProjectGroup key={id} id={id} near={near} />)}
       </div>

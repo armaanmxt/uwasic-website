@@ -2,16 +2,16 @@ import { Section, SectionHeader } from '../components/ui'
 
 const REASONS = [
   {
-    title: 'Bridge the academia-industry gap',
-    body: 'Work with professional ASIC and FPGA tools and workflows, and leave with a portfolio for your co-op applications.',
+    title: 'Build a circuit of your own',
+    body: 'Start with a small design, test it in simulation, and see what happens when you change it.',
   },
   {
-    title: 'Low risk, high reward',
-    body: 'Learn the fundamentals of chip design without a grad-level background.',
+    title: 'Work on a team project',
+    body: 'Try a part of chip design that interests you and see how your work fits into the larger design.',
   },
   {
-    title: 'Grow your network',
-    body: 'Meet industry mentors, alumni and students who care about hardware as much as you do.',
+    title: 'Meet people who like hardware',
+    body: 'Ask questions, share what you figure out, and get to know other students who enjoy building circuits.',
   },
 ]
 

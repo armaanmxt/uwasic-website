@@ -4,8 +4,8 @@ import { SPONSORS } from '../data/site'
 export function WhoWeAre() {
   return (
     <Section id="who">
-      <SectionHeader index="00" title="Who we are" />
-      <div className="md:pl-40">
+      <SectionHeader title="Who we are" />
+      <div>
         <p className="max-w-[40ch] text-2xl leading-snug md:text-3xl">
           UWASIC is a student design team at the University of Waterloo focused on ASIC and FPGA development.
         </p>

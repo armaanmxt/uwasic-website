@@ -16,7 +16,7 @@ const TRACES: Record<Team['id'], string[]> = {
 export function Teams() {
   return (
     <Section id="teams">
-      <SectionHeader index="02" title="Teams">
+      <SectionHeader title="Teams">
         Pick the side that interests you, or learn both.
       </SectionHeader>
       <div className="grid gap-5 md:grid-cols-2">

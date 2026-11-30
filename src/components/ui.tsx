@@ -1,15 +1,10 @@
 import type { ReactNode } from 'react'
 
-export function SectionHeader({ index, title, children }: { index: string; title: string; children?: ReactNode }) {
+export function SectionHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <header className="mb-10 border-t border-line pt-5 md:mb-14">
-      <div className="flex flex-col gap-4 md:flex-row md:items-baseline md:gap-8">
-        <p className="font-mono text-sm text-muted md:w-32 md:shrink-0" aria-hidden="true">{index} /</p>
-        <div>
-          <h2 className="text-3xl font-medium tracking-tight md:text-5xl">{title}</h2>
-          {children && <p className="mt-4 max-w-[58ch] text-lg text-muted">{children}</p>}
-        </div>
-      </div>
+    <header className="mb-10 border-t border-line pt-8 md:mb-14 md:pt-10">
+      <h2 className="text-3xl font-medium tracking-tight md:text-5xl">{title}</h2>
+      {children && <p className="mt-4 max-w-[58ch] text-lg text-muted">{children}</p>}
     </header>
   )
 }

@@ -105,7 +105,7 @@ export function Projects() {
 
   return (
     <Section id="projects">
-      <SectionHeader index="01" title="Projects">
+      <SectionHeader title="Projects">
         What we are designing now, and what has already gone to the fab.
       </SectionHeader>
       <div ref={list}>

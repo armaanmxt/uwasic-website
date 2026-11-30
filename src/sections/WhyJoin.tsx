@@ -18,8 +18,8 @@ const REASONS = [
 export function WhyJoin() {
   return (
     <Section id="why">
-      <SectionHeader index="03" title="Why join" />
-      <dl className="md:pl-40">
+      <SectionHeader title="Why join" />
+      <dl>
         {REASONS.map((r) => (
           <div key={r.title} className="grid gap-2 border-b border-line py-7 first:pt-0 last:border-0 md:grid-cols-2 md:gap-10">
             <dt className="text-xl font-medium md:text-2xl">{r.title}</dt>

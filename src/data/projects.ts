@@ -8,8 +8,6 @@ export interface Project {
   readout: string
   accent: string
   links: { label: string; href: string | null }[]
-  /** Planned 3D asset, shown as a TODO until the card has something to show. */
-  asset?: string
   /** A page in public/ shown on the card. Runs only once the card is near the viewport. */
   embed?: string
   /** Still shown instead of the embed for reduced motion or no WebGL. */
@@ -38,6 +36,28 @@ export const PROJECTS: Project[] = [
     readout: '10 Gb/s target · 64b/66b',
     accent: '#DDF5F1',
     links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/10G-Ethernet-Parser' }],
+  },
+  {
+    id: 'pam4',
+    name: 'PAM4 SerDes',
+    subtitle: 'A serial link with two bits per symbol',
+    status: 'In Progress · behavioral simulation',
+    description:
+      'An open-source transmitter and receiver that signal on four voltage levels. Every block has a Verilog-A model, and the full link ran with 0 bit errors in 22 simulated 64-bit words. Two blocks are still ideal placeholders, and transistor sizing comes next.',
+    readout: '56 Gb/s target · 28 GBd · ASAP7',
+    accent: '#F7D8DC',
+    links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/PAM4SerDes' }],
+  },
+  {
+    id: 'mvm',
+    name: 'Matrix-Vector Multiplier',
+    subtitle: 'Multiplying a matrix with currents',
+    status: 'Design studies · targeting Tiny Tapeout',
+    description:
+      'DACs turn the input vector into voltages, programmable resistors hold the matrix, and the currents add up on their own along each row. Transimpedance amplifiers and ADCs read the answer back. Schematics so far include an 8-bit segmented DAC, a current multiplier and a bit cell.',
+    readout: 'SKY130 · analog core, digital control',
+    accent: '#FFF9C8',
+    links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/Matrix-Vector-Multiplier' }],
   },
   {
     id: 'dino',
@@ -69,6 +89,5 @@ export const PROJECTS: Project[] = [
       { label: 'See it in the intro', href: '#camera' },
       { label: 'Source', href: null },
     ],
-    asset: 'mini camera model',
   },
 ]

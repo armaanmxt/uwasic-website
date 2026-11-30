@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { LinkOrTodo, Section, SectionHeader, Todo } from '../components/ui'
 import { PROJECTS, type Project } from '../data/projects'
+import { CameraDiagram } from '../diagrams/CameraDiagram'
 import { EthernetDiagram } from '../diagrams/EthernetDiagram'
+import { MvmDiagram } from '../diagrams/MvmDiagram'
+import { SerdesDiagram } from '../diagrams/SerdesDiagram'
 import { TinyTracerDiagram } from '../diagrams/TinyTracerDiagram'
 import { hasWebGL } from '../lib/hasWebGL'
 import { useReducedMotion } from '../lib/useMediaQuery'
@@ -10,6 +13,9 @@ import { useReducedMotion } from '../lib/useMediaQuery'
 const DIAGRAMS: Record<string, ComponentType> = {
   tinytracer: TinyTracerDiagram,
   ethernet: EthernetDiagram,
+  camera: CameraDiagram,
+  pam4: SerdesDiagram,
+  mvm: MvmDiagram,
 }
 
 /** A live page. Reduced motion waits for a click, and no WebGL gets the still. */
@@ -40,12 +46,7 @@ function ProjectCard({ project: p, className, near }: { project: Project; classN
     <li className={`ticks flex flex-col border border-line bg-panel ${className}`}>
       <div className="relative flex h-64 items-center justify-center overflow-hidden border-b border-line md:aspect-[602/313] md:h-auto">
         {Diagram ? <Diagram /> : p.embed ? <Embed project={p} near={near} /> : (
-          <>
-            <div aria-hidden="true" className="absolute inset-0 opacity-[0.07]" style={{ background: `radial-gradient(circle at center, ${p.accent}, transparent 65%)` }} />
-            <p aria-hidden="true" className="relative max-w-[28ch] text-center font-mono text-xs text-todo">
-              TODO: 3D asset, step 4<br /><span className="text-muted">{p.asset}</span>
-            </p>
-          </>
+          <Todo>diagram</Todo>
         )}
       </div>
       <div className="flex grow flex-col p-6">
@@ -65,12 +66,8 @@ function ProjectCard({ project: p, className, near }: { project: Project; classN
   )
 }
 
-/** Rows of three, ending in rows of two where needed so no card is left alone. */
-function span(i: number, count: number) {
-  if (count === 1) return 'lg:col-span-6'
-  const inPairs = [0, 4, 2][count % 3]
-  return i < count - inPairs ? 'lg:col-span-2' : 'lg:col-span-3'
-}
+/** Two per row, so diagrams stay readable. An odd last card takes the full row. */
+const span = (i: number, count: number) => (count % 2 && i === count - 1 ? 'lg:col-span-2' : '')
 
 export function Projects() {
   const list = useRef<HTMLUListElement>(null)
@@ -92,7 +89,7 @@ export function Projects() {
       <SectionHeader index="01" title="Projects">
         What we are designing now, and what has already gone to the fab.
       </SectionHeader>
-      <ul ref={list} className="grid gap-5 lg:grid-cols-6">
+      <ul ref={list} className="grid gap-5 lg:grid-cols-2">
         {PROJECTS.map((p, i) => <ProjectCard key={p.id} project={p} near={near} className={span(i, PROJECTS.length)} />)}
       </ul>
     </Section>

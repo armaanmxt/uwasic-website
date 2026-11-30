@@ -46,7 +46,7 @@ const COPY: { id: StageId; title: string; body: string; action?: ReactNode }[] =
   {
     id: 'board',
     title: 'Many projects, one team.',
-    body: 'Ray tracing, 10G Ethernet, a game in silicon, analog building blocks, imaging. You choose what to work on.',
+    body: 'Ray tracing, 10G Ethernet, a game in silicon, imaging. You choose what to work on.',
   },
   {
     id: 'camera',

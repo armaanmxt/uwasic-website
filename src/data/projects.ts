@@ -54,18 +54,6 @@ export const PROJECTS: Project[] = [
     asset: 'voxel dino on a tiny screen',
   },
   {
-    id: 'opamp',
-    name: 'Two-stage op-amp',
-    subtitle: 'From our shared analog library',
-    status: 'Onboarding / In Progress',
-    description:
-      'A Miller-compensated amplifier in SKY130. Scripts generate sized variants from a target bandwidth, slew rate and load, and members work on it in Xschem, ngspice, Magic and KLayout.',
-    readout: 'SKY130 · 1.8 V · 10 MHz GBW target',
-    accent: '#C8BFA0',
-    links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/AnalogLibrary' }],
-    asset: 'op-amp symbol extruding into a layout',
-  },
-  {
     id: 'camera',
     name: 'Camera SoC',
     subtitle: 'A digital camera, from scratch',

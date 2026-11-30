@@ -26,11 +26,11 @@ function ProjectCard({ project: p, className }: { project: Project; className: s
   )
 }
 
-/** Rows of three, with a last row of one or two stretched to fill the width. */
+/** Rows of three, ending in rows of two where needed so no card is left alone. */
 function span(i: number, count: number) {
-  const rest = count % 3
-  if (i < count - rest || rest === 0) return 'lg:col-span-2'
-  return rest === 2 ? 'lg:col-span-3' : 'lg:col-span-6'
+  if (count === 1) return 'lg:col-span-6'
+  const inPairs = [0, 4, 2][count % 3]
+  return i < count - inPairs ? 'lg:col-span-2' : 'lg:col-span-3'
 }
 
 export function Projects() {

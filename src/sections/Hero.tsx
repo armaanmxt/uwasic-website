@@ -39,7 +39,7 @@ const COPY: { id: StageId; title: string; body: string; action?: ReactNode }[] =
   {
     id: 'board',
     title: 'Many projects, one team.',
-    body: 'Ray tracing, 10G Ethernet, serial links, analog computing, a game in silicon, imaging. You choose what to work on.',
+    body: 'Serial links, analog computing, ray tracing, 10G Ethernet, imaging, cryptography, a game in silicon. You choose what to work on.',
   },
   {
     id: 'camera',

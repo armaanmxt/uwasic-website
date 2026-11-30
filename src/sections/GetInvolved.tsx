@@ -17,7 +17,6 @@ export function GetInvolved() {
   return (
     <section id="join" className="wrap py-16 md:py-24">
       <div className="border-t border-line pt-5">
-        <p className="font-mono text-sm text-muted">Get involved</p>
         <h2 className="mt-8 mb-12 text-6xl font-semibold tracking-[-0.04em] md:text-9xl">Join UWASIC</h2>
       </div>
       <div className="grid gap-5 md:grid-cols-2">

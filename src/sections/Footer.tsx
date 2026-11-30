@@ -1,4 +1,4 @@
-import { LinkOrTodo } from '../components/ui'
+import { OptionalLink } from '../components/ui'
 import { Logo } from '../components/Logo'
 import { SOCIALS } from '../data/site'
 
@@ -19,14 +19,15 @@ export function Footer() {
         </div>
         <nav aria-label="Sitemap">
           <h2 className="readout mb-2">Sitemap</h2>
-          <ul>{SITEMAP.map((l) => <li key={l.label}><LinkOrTodo {...l} /></li>)}</ul>
+          <ul>{SITEMAP.map((l) => <li key={l.label}><OptionalLink {...l} /></li>)}</ul>
         </nav>
         <nav aria-label="Social">
           <h2 className="readout mb-2">Elsewhere</h2>
-          <ul>{SOCIALS.map((l) => <li key={l.label} className="min-h-8"><LinkOrTodo {...l} /></li>)}</ul>
+          <ul>{SOCIALS.map((l) => <li key={l.label} className="min-h-8"><OptionalLink {...l} /></li>)}</ul>
         </nav>
       </div>
       <p className="wrap pb-8 text-sm text-muted">© 2026 UWASIC</p>
     </footer>
   )
 }
+

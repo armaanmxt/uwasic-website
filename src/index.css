@@ -16,7 +16,6 @@
   --color-mint: #ddf5f1;
   --color-khaki: #c8bfa0;
   --color-gpio: #cdf5cd;
-  --color-todo: #fff9c8;
   --font-sans: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
@@ -95,3 +94,4 @@
 .wire-flow { animation: wire-flow 1.6s linear infinite; }
 @keyframes wire-flow { to { stroke-dashoffset: -32; } }
 @media (prefers-reduced-motion: reduce) { .wire-flow { display: none; } }
+

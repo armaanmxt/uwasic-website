@@ -72,13 +72,10 @@ function StaticHero() {
   return (
     <section aria-label="Introduction" className="wrap pt-14">
       {COPY.map((s) => (
-        <div key={s.id} id={s.id === 'camera' ? 'camera' : undefined} className="grid gap-8 border-b border-line py-16 md:grid-cols-2 md:items-center">
+        <div key={s.id} id={s.id === 'camera' ? 'camera' : undefined} className="max-w-3xl border-b border-line py-16">
           <div>
             <StageText stage={s} />
             {s.action && <div className="mt-8">{s.action}</div>}
-          </div>
-          <div aria-hidden="true" className="flex aspect-video items-center justify-center border border-dashed border-line-strong font-mono text-xs text-todo">
-            TODO: still frame, {s.id} (step 5)
           </div>
         </div>
       ))}
@@ -208,3 +205,4 @@ function PinnedHero() {
 export function Hero() {
   return useReducedMotion() ? <StaticHero /> : <PinnedHero />
 }
+

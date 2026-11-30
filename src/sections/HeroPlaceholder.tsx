@@ -2,10 +2,7 @@ import { useEffect, useRef } from 'react'
 import { heroProgress } from '../lib/heroProgress'
 import { SCALE_LABELS, scalePower } from '../scenes/hero/scrollTimeline'
 
-/**
- * TODO (steps 2 and 3): replaced by the Three.js canvas. Nested frames scale
- * by powers of ten so the pacing in scrollTimeline.ts can be judged already.
- */
+/** A lightweight scale illustration for browsers without WebGL. */
 export function HeroPlaceholder() {
   const frames = useRef<(HTMLDivElement | null)[]>([])
 
@@ -39,7 +36,7 @@ export function HeroPlaceholder() {
           <span className="readout absolute -top-6 left-0 whitespace-nowrap">{s.label}</span>
         </div>
       ))}
-      <p className="absolute top-20 left-5 font-mono text-xs text-todo md:left-10">TODO: 3D scene, steps 2 and 3</p>
     </div>
   )
 }
+

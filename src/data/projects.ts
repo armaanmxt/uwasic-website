@@ -1,6 +1,6 @@
 /**
  * Cards appear in this order: in-progress projects first, then earlier-stage
- * or unconfirmed ones, then finished ones. `href: null` renders a visible TODO tag.
+ * ones, then finished ones. `href: null` omits the link.
  */
 export interface Project {
   id: string
@@ -62,7 +62,6 @@ export const PROJECTS: Project[] = [
     accent: '#FF5A4F',
     links: [
       { label: 'See it in the intro', href: '#camera' },
-      { label: 'Source', href: null },
     ],
   },
   {

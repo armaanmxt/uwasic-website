@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { OptionalLink, Section, SectionHeader } from '../components/ui'
 import { PROJECTS, type Project } from '../data/projects'
+import { TEAMS, type Team } from '../data/teams'
 import { CameraDiagram } from '../diagrams/CameraDiagram'
+import { CryptoDiagram } from '../diagrams/CryptoDiagram'
 import { EthernetDiagram } from '../diagrams/EthernetDiagram'
 import { MvmDiagram } from '../diagrams/MvmDiagram'
 import { SerdesDiagram } from '../diagrams/SerdesDiagram'
@@ -14,6 +16,7 @@ const DIAGRAMS: Record<string, ComponentType> = {
   tinytracer: TinyTracerDiagram,
   ethernet: EthernetDiagram,
   camera: CameraDiagram,
+  crypto: CryptoDiagram,
   pam4: SerdesDiagram,
   mvm: MvmDiagram,
 }
@@ -40,11 +43,11 @@ function Embed({ project: p, near }: { project: Project; near: boolean }) {
   )
 }
 
-function ProjectCard({ project: p, className, near }: { project: Project; className: string; near: boolean }) {
+function ProjectCard({ project: p, near, wide }: { project: Project; near: boolean; wide: boolean }) {
   const Diagram = DIAGRAMS[p.id]
   return (
-    <li className={`ticks flex flex-col border border-line bg-panel ${className}`}>
-      {(Diagram || p.embed) && <div className="relative flex h-64 items-center justify-center overflow-hidden border-b border-line md:aspect-[602/313] md:h-auto">
+    <li className={`ticks flex flex-col border border-line bg-panel ${wide ? 'lg:col-span-2 lg:flex-row' : ''}`}>
+      {(Diagram || p.embed) && <div className={`relative flex h-64 items-center justify-center overflow-hidden border-b border-line md:aspect-[602/313] md:h-auto ${wide ? 'lg:w-1/2 lg:shrink-0 lg:self-start lg:border-r' : ''}`}>
         {Diagram ? <Diagram /> : <Embed project={p} near={near} />}
       </div>}
       <div className="flex grow flex-col p-6">
@@ -52,7 +55,7 @@ function ProjectCard({ project: p, className, near }: { project: Project; classN
           <span className="size-2 shrink-0" style={{ background: p.accent }} />
           {p.status}
         </p>}
-        <h3 className="text-2xl font-medium tracking-tight">{p.name}</h3>
+        <h4 className="text-2xl font-medium tracking-tight">{p.name}</h4>
         <p className="mt-1 text-text/85">{p.subtitle}</p>
         <p className="mt-4 max-w-[52ch] text-muted">{p.description}</p>
         <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
@@ -63,11 +66,30 @@ function ProjectCard({ project: p, className, near }: { project: Project; classN
   )
 }
 
-/** Two per row, so diagrams stay readable. An odd last card takes the full row. */
-const span = (i: number, count: number) => (count % 2 && i === count - 1 ? 'lg:col-span-2' : '')
+/** Analog first. Headings use each team's color, as in the Teams section. */
+const GROUPS: Team['id'][] = ['analog', 'digital']
+
+function ProjectGroup({ id, near }: { id: Team['id']; near: boolean }) {
+  const team = TEAMS.find((t) => t.id === id)!
+  const projects = PROJECTS.filter((p) => p.team === id)
+  return (
+    <div className="mt-14 first:mt-0">
+      <h3 className="mb-5 flex items-center gap-5 text-2xl font-medium tracking-tight md:text-3xl" style={{ color: team.accent }}>
+        {team.name}
+        <span aria-hidden="true" className="h-px grow bg-line" />
+      </h3>
+      {/* Two per row, so diagrams stay readable. An odd last card lies on its side. */}
+      <ul className="grid gap-5 lg:grid-cols-2">
+        {projects.map((p, i) => (
+          <ProjectCard key={p.id} project={p} near={near} wide={projects.length % 2 === 1 && i === projects.length - 1} />
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export function Projects() {
-  const list = useRef<HTMLUListElement>(null)
+  const list = useRef<HTMLDivElement>(null)
   const [near, setNear] = useState(false)
 
   // Embeds load only when the cards are about to scroll into view.
@@ -86,9 +108,9 @@ export function Projects() {
       <SectionHeader index="01" title="Projects">
         What we are designing now, and what has already gone to the fab.
       </SectionHeader>
-      <ul ref={list} className="grid gap-5 lg:grid-cols-2">
-        {PROJECTS.map((p, i) => <ProjectCard key={p.id} project={p} near={near} className={span(i, PROJECTS.length)} />)}
-      </ul>
+      <div ref={list}>
+        {GROUPS.map((id) => <ProjectGroup key={id} id={id} near={near} />)}
+      </div>
     </Section>
   )
 }

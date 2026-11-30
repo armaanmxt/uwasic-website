@@ -1,9 +1,13 @@
+import type { Team } from './teams'
+
 /**
- * Cards appear in this order: in-progress projects first, then earlier-stage
- * ones, then finished ones. `href: null` omits the link.
+ * Cards are grouped by team. Within a group they appear in this order:
+ * in-progress projects first. `href: null` omits the link.
  */
 export interface Project {
   id: string
+  /** Which heading the card appears under. */
+  team: Team['id']
   name: string
   subtitle: string
   /** Null shows no status line. */
@@ -19,7 +23,30 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'pam4',
+    team: 'analog',
+    name: 'PAM4 SerDes',
+    subtitle: 'A serial link with two bits per symbol',
+    status: 'In Progress',
+    description:
+      'An open-source transmitter and receiver that signal on four voltage levels. Every block has a Verilog-A model, and the full link ran with 0 bit errors in 22 simulated 64-bit words. Two blocks are still ideal placeholders, and transistor sizing comes next.',
+    accent: '#F7D8DC',
+    links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/PAM4SerDes' }],
+  },
+  {
+    id: 'mvm',
+    team: 'analog',
+    name: 'Matrix-Vector Multiplier',
+    subtitle: 'Multiplying a matrix with currents',
+    status: null,
+    description:
+      'DACs turn the input vector into voltages, programmable resistors hold the matrix, and the currents add up on their own along each row. Transimpedance amplifiers and ADCs read the answer back. Schematics so far include an 8-bit segmented DAC, a current multiplier and a bit cell.',
+    accent: '#FFF9C8',
+    links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/Matrix-Vector-Multiplier' }],
+  },
+  {
     id: 'tinytracer',
+    team: 'digital',
     name: 'TinyTracer',
     subtitle: 'Ray tracer ASIC',
     status: 'In Progress',
@@ -30,6 +57,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'ethernet',
+    team: 'digital',
     name: '10G Ethernet PCS',
     subtitle: 'The physical layer of our 10G Ethernet parser',
     status: 'In Progress',
@@ -39,17 +67,8 @@ export const PROJECTS: Project[] = [
     links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/10G-Ethernet-Parser' }],
   },
   {
-    id: 'pam4',
-    name: 'PAM4 SerDes',
-    subtitle: 'A serial link with two bits per symbol',
-    status: 'In Progress',
-    description:
-      'An open-source transmitter and receiver that signal on four voltage levels. Every block has a Verilog-A model, and the full link ran with 0 bit errors in 22 simulated 64-bit words. Two blocks are still ideal placeholders, and transistor sizing comes next.',
-    accent: '#F7D8DC',
-    links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/PAM4SerDes' }],
-  },
-  {
     id: 'camera',
+    team: 'digital',
     name: 'Camera ASIC',
     subtitle: 'A digital camera, from scratch',
     status: 'In Progress',
@@ -61,17 +80,22 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: 'mvm',
-    name: 'Matrix-Vector Multiplier',
-    subtitle: 'Multiplying a matrix with currents',
+    id: 'crypto',
+    team: 'digital',
+    name: 'Cryptographic Accelerator',
+    subtitle: 'AES and SHA-256 in hardware',
     status: null,
     description:
-      'DACs turn the input vector into voltages, programmable resistors hold the matrix, and the currents add up on their own along each row. Transimpedance amplifiers and ADCs read the answer back. Schematics so far include an 8-bit segmented DAC, a current multiplier and a bit cell.',
-    accent: '#FFF9C8',
-    links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/Matrix-Vector-Multiplier' }],
+      'Encrypts and hashes data held in external memory. A host queues jobs over SPI, and the AES and SHA-256 cores share one bus with a QSPI memory controller. The latest top level connects AES and memory, with SHA-256 built and tested as its own block.',
+    accent: '#DCDDF7',
+    links: [
+      { label: 'Source', href: 'https://github.com/UW-ASIC/Crypto-Digital-Top' },
+      { label: 'Modules', href: 'https://github.com/UW-ASIC/-Cryptographic-Accelerator-Top2' },
+    ],
   },
   {
     id: 'dino',
+    team: 'digital',
     name: 'Dino Game',
     subtitle: 'A browser classic, in silicon',
     status: null,

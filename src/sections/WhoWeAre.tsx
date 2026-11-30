@@ -12,7 +12,7 @@ export function WhoWeAre() {
         <p className="mt-6 max-w-[62ch] text-lg text-muted">
           We bridge academic learning and industry practice. Members work in a{' '}
           <a href="#teams" className="text-text underline decoration-line-strong underline-offset-4 hover:decoration-brand-text">Digital team and an Analog team</a>,
-          and take designs from RTL or schematic through simulation and layout to a manufactured chip on a test board. Our Dino game has made that whole trip.
+          and take designs from RTL or schematic through simulation to a finished chip or FPGA. Our Dino game has gone all the way to silicon on a test board.
         </p>
         <h3 className="readout mt-16 mb-4">Sponsors</h3>
         <ul className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">

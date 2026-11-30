@@ -69,8 +69,9 @@ function StaticHero() {
 
 function PinnedHero() {
   const section = useRef<HTMLElement>(null)
-  const overlays = useRef<Partial<Record<BannerStage, HTMLDivElement | null>>>({})
-  const actions = useRef<Partial<Record<BannerStage, HTMLDivElement | null>>>({})
+  const prefix = useRef<HTMLSpanElement>(null)
+  const joinAction = useRef<HTMLDivElement>(null)
+  const cameraCallout = useRef<HTMLDivElement>(null)
   const openingDescription = useRef<HTMLParagraphElement>(null)
   const hint = useRef<HTMLDivElement>(null)
   const glow = useRef<HTMLDivElement>(null)
@@ -95,20 +96,24 @@ function PinnedHero() {
   useEffect(
     () =>
       heroProgress.subscribe((p) => {
-        const endingOpacity = overlayOpacity(p, 'camera')
+        const ending = overlayOpacity(p, 'camera')
+        const reveal = ending * ending * (3 - 2 * ending)
+        if (prefix.current) {
+          const width = prefix.current.firstElementChild?.getBoundingClientRect().width ?? 0
+          prefix.current.style.width = `${width * reveal}px`
+          prefix.current.style.visibility = reveal > 0 ? 'visible' : 'hidden'
+        }
+        if (joinAction.current) {
+          joinAction.current.style.opacity = String(reveal)
+          joinAction.current.style.visibility = reveal > 0.95 ? 'visible' : 'hidden'
+        }
+        if (cameraCallout.current) {
+          const opacity = Math.max(0, Math.min(1, (p - 0.855) / 0.04))
+          cameraCallout.current.style.opacity = String(opacity)
+          cameraCallout.current.style.visibility = opacity > 0 ? 'visible' : 'hidden'
+        }
         if (openingDescription.current) {
           openingDescription.current.style.opacity = String(overlayOpacity(p, 'transistor'))
-        }
-        for (const { id } of COPY) {
-          const o = id === 'transistor' ? 1 - endingOpacity : endingOpacity
-          const el = overlays.current[id]
-          if (el) {
-            el.style.opacity = String(o)
-            el.style.transform = `translateY(${(1 - o) * 12}px)`
-          }
-          // Text stays available to screen readers; hidden buttons leave the tab order.
-          const action = actions.current[id]
-          if (action) action.style.visibility = o > 0.05 ? 'visible' : 'hidden'
         }
         if (glow.current) glow.current.style.opacity = String(range(p, 'glow'))
         if (hint.current) {
@@ -140,21 +145,29 @@ function PinnedHero() {
           {BOARD_PARTS.map((b) => <li key={b.id}>{b.label}: {b.connection}</li>)}
         </ul>
 
-        {COPY.map((s) => (
-          <div
-            key={s.id}
-            ref={(el) => { overlays.current[s.id] = el }}
-            className="wrap pointer-events-none absolute inset-x-0 bottom-24 md:bottom-20"
-            style={{ opacity: overlayOpacity(0, s.id) }}
-          >
-            <div className={s.id === 'transistor' ? 'max-w-xl' : 'max-w-md'}>
-              <StageText stage={s} bodyRef={(el) => { openingDescription.current = el }} />
-              {s.action && (
-                <div ref={(el) => { actions.current[s.id] = el }} className="pointer-events-auto mt-8">{s.action}</div>
-              )}
+        {webgl && (
+          <div ref={cameraCallout} className="pointer-events-none invisible absolute top-[18%] right-[5%] opacity-0 md:top-[20%] md:right-[13%]">
+            <span className="rounded-sm bg-ink/80 px-2 py-1 font-mono text-xs text-text">One of our upcoming projects!</span>
+            <svg aria-hidden="true" viewBox="0 0 68 42" width="68" height="42" className="ml-auto mr-5 block text-muted">
+              <path d="M66 2 3 39m0 0 4-9m-4 9 10-1" fill="none" stroke="currentColor" strokeWidth="1" />
+            </svg>
+          </div>
+        )}
+
+        <div className="wrap pointer-events-none absolute inset-x-0 bottom-24 md:bottom-20">
+          <h1 className={`flex items-baseline whitespace-nowrap text-5xl leading-[1.02] font-semibold tracking-[-0.03em] md:text-7xl`}>
+            <span ref={prefix} className="invisible inline-flex w-0 shrink-0 justify-end overflow-hidden text-[0.72em] sm:text-[1em]">
+              <span className="shrink-0 pr-[0.24em]">Explore{' '}</span>
+            </span>
+            UWASIC
+          </h1>
+          <div className="relative">
+            <p ref={openingDescription} className="mt-5 max-w-[46ch] text-lg text-muted">{COPY[0].body}</p>
+            <div ref={joinAction} className="pointer-events-auto invisible absolute top-0 left-0 opacity-0">
+              <Button href="#join">Join the team</Button>
             </div>
           </div>
-        ))}
+        </div>
 
         <div className="wrap absolute inset-x-0 bottom-5 flex items-center justify-between lg:justify-start lg:gap-10">
           <a href="#who" className="py-2 font-mono text-sm underline decoration-line-strong underline-offset-4 hover:decoration-brand-text">

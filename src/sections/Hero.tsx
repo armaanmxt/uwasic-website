@@ -111,7 +111,7 @@ function PinnedHero() {
         }
         if (glow.current) glow.current.style.opacity = String(range(p, 'glow'))
         if (hint.current) {
-          hint.current.style.opacity = String(Math.max(0, 1 - p / 0.06))
+          hint.current.style.opacity = String(Math.max(0, 1 - p / 0.066))
         }
       }),
     [],

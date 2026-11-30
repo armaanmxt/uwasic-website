@@ -11,7 +11,7 @@ import { Die } from './Die'
 import { HeroLabels, LabelProjector } from './HeroLabels'
 import { heroState } from './heroState'
 import { shared } from './materials'
-import { cameraAt, poseAt, range, tourBlock } from './scrollTimeline'
+import { cameraAt, POSE_KEYS, poseAt, range } from './scrollTimeline'
 import { Transistor } from './Transistor'
 
 /** Runs before everything else each frame: damps progress, places the camera. */
@@ -27,7 +27,7 @@ function Rig({ mobile }: { mobile: boolean }) {
     heroState.p = Math.abs(gap) > 0.3 ? target : heroState.p + gap * (1 - Math.exp(-Math.min(dt, 0.05) * 12))
     const { p } = heroState
     if (range(p, 'rise') < 1 || range(p, 'packageIn') > 0) heroState.hovered = null
-    heroState.active = heroState.hovered ?? tourBlock(p)
+    heroState.active = heroState.hovered
 
     const k = cameraAt(p)
     const aspect = size.width / size.height
@@ -57,7 +57,7 @@ function Rig({ mobile }: { mobile: boolean }) {
 function Pose({ children }: { children: ReactNode }) {
   const group = useRef<THREE.Group>(null)
   useFrame(() => {
-    const { pitch, yaw } = poseAt(Math.max(heroState.p, 0.6))
+    const { pitch, yaw } = poseAt(Math.max(heroState.p, POSE_KEYS[0].p))
     group.current?.rotation.set(pitch, yaw, 0, 'YXZ')
   })
   return (
@@ -126,7 +126,7 @@ export default function HeroScene({ container, mobile }: { container: RefObject<
           )}
         </Canvas>
       </div>
-      <HeroLabels mobile={mobile} />
+      <HeroLabels />
     </>
   )
 }

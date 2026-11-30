@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { blockWorld, DIE, DIE_CENTER, SOC_BLOCKS, type SocBlock } from '../../data/socBlocks'
+import { BlockName } from './BlockName'
 import { heroState } from './heroState'
 import { glow, slabMaterial, solidMaterial } from './materials'
 import { range } from './scrollTimeline'
@@ -18,6 +19,7 @@ function Slab({ block }: { block: SocBlock }) {
   const mesh = useRef<THREE.Mesh>(null)
   const outline = useRef<THREE.LineSegments>(null)
   const state = useRef({ lift: 0, level: 1 })
+  const top = useRef(SLAB_HEIGHT)
   const color = useMemo(() => glow(block.color), [block.color])
   const material = useMemo(() => slabMaterial(color, [w, h], block.planned), [color, w, h, block.planned])
 
@@ -46,6 +48,7 @@ function Slab({ block }: { block: SocBlock }) {
     const height = Math.max(0.05, rise * SLAB_HEIGHT)
     m.scale.set(w, height, h)
     m.position.set(x, height / 2 - 0.02 + s.lift, z)
+    top.current = height - 0.02 + s.lift
     material.uniforms.uLevel.value = s.level
     if (outline.current) {
       outline.current.visible = shown && rise > 0.4
@@ -66,6 +69,7 @@ function Slab({ block }: { block: SocBlock }) {
         onPointerOut={() => { if (heroState.hovered === block.id) heroState.hovered = null }}
       />
       {dashed && <primitive object={dashed} ref={outline} />}
+      <BlockName block={block} x={x} z={z} w={w} h={h} top={top} />
     </>
   )
 }

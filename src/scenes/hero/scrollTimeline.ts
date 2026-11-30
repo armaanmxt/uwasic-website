@@ -142,6 +142,8 @@ export const RANGES = {
   slideIn: [0.805, 0.852],
   /** Body turns from x-ray to solid. */
   solid: [0.855, 0.876],
+  /** Easter egg: from here the camera faces you and its shutter button works. */
+  shutter: [0.978, 0.984],
   /** Backlight behind the finished camera. */
   glow: [0.86, 0.92],
 } as const

@@ -6,6 +6,7 @@ import { roundedRect, logoGeometry } from './geometry'
 import { heroState } from './heroState'
 import { fade } from './materials'
 import { range } from './scrollTimeline'
+import { Shutter } from './Shutter'
 
 /*
  * Compact camera, drawn lying on its back: +y is the front, -z is the top,
@@ -200,10 +201,7 @@ export function CameraBody() {
       <mesh geometry={geo.window} material={m.black} position={[-12500, FRONT, -13900]} />
 
       {/* Top: shutter button with collar, power lever, mode dial */}
-      <group position={[-20000, -1500, -18000]} rotation={[-Math.PI / 2, 0, 0]}>
-        <mesh material={m.silver} position={[0, 500, 0]}><cylinderGeometry args={[3500, 3800, 1200, 48]} /></mesh>
-        <mesh material={m.accent} position={[0, 1400, 0]}><cylinderGeometry args={[2300, 2500, 1200, 48]} /></mesh>
-      </group>
+      <Shutter collar={m.silver} cap={m.accent} flashAt={[-12500, FRONT, -13900]} />
       <group position={[-10000, -2500, -18000]} rotation={[-Math.PI / 2, 0, 0]}>
         <mesh material={m.knurl} position={[0, 900, 0]}><cylinderGeometry args={[3300, 3300, 2000, 48]} /></mesh>
         <Ridges count={40} radius={3300} y={900} size={[300, 1700, 260]} material={m.silver} />

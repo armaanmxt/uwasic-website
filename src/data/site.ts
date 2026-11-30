@@ -1,6 +1,5 @@
 /** Site-wide links. */
 export const DISCORD_URL = 'https://discord.gg/rnfTvG9ckY'
-export const ONBOARDING_URL = 'https://docs.uwasic.com/s/onboarding'
 
 export const CONTACT_EMAIL = 'uwasic.waterloo@gmail.com'
 

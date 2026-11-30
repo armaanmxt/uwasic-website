@@ -18,36 +18,22 @@ import { HeroPlaceholder } from './HeroPlaceholder'
 // Three.js is a separate chunk, so text and layout never wait for it.
 const HeroScene = lazy(() => import('../scenes/hero/HeroScene'))
 
-const COPY: { id: StageId; title: string; body?: string; note?: string; action?: ReactNode }[] = [
+type BannerStage = Extract<StageId, 'transistor' | 'camera'>
+
+const COPY: { id: BannerStage; title: string; body?: string; action?: ReactNode }[] = [
   {
     id: 'transistor',
     title: 'UWASIC',
     body: 'The University of Waterloo’s student team for ASIC and FPGA design.',
   },
   {
-    id: 'cells',
-    title: 'From transistors to logic',
-    body: 'Small groups of transistors form logic gates. Those gates repeat across the chip to build larger circuits.',
-  },
-  {
-    id: 'die',
-    title: 'Inside the chip',
-    body: 'The blocks you see each have a job, from processing data to controlling how it moves through the chip.',
-  },
-  {
-    id: 'board',
-    title: 'Connecting the chip',
-    body: 'Once the chip is packaged and mounted on a board, it can send and receive signals from other components.',
-  },
-  {
     id: 'camera',
     title: 'Explore UWASIC',
-    note: 'Current project · Camera ASIC',
     action: <Button href="#join">Join the team</Button>,
   },
 ]
 
-function StageText({ stage }: { stage: (typeof COPY)[number] }) {
+function StageText({ stage, bodyRef }: { stage: (typeof COPY)[number]; bodyRef?: (el: HTMLParagraphElement | null) => void }) {
   const Title = stage.id === 'transistor' ? 'h1' : 'h2'
   return (
     <>
@@ -60,13 +46,12 @@ function StageText({ stage }: { stage: (typeof COPY)[number] }) {
       >
         {stage.title}
       </Title>
-      {stage.body && <p className="mt-5 max-w-[46ch] text-lg text-muted">{stage.body}</p>}
-      {stage.note && <p className="readout mt-4">{stage.note}</p>}
+      {stage.body && <p ref={bodyRef} className="mt-5 max-w-[46ch] text-lg text-muted">{stage.body}</p>}
     </>
   )
 }
 
-/** Stage 0 to 4 as plain stacked blocks, for prefers-reduced-motion. */
+/** Intro and final banners as plain stacked blocks for reduced motion. */
 function StaticHero() {
   return (
     <section aria-label="Introduction" className="wrap pt-14">
@@ -84,8 +69,9 @@ function StaticHero() {
 
 function PinnedHero() {
   const section = useRef<HTMLElement>(null)
-  const overlays = useRef<Partial<Record<StageId, HTMLDivElement | null>>>({})
-  const actions = useRef<Partial<Record<StageId, HTMLDivElement | null>>>({})
+  const overlays = useRef<Partial<Record<BannerStage, HTMLDivElement | null>>>({})
+  const actions = useRef<Partial<Record<BannerStage, HTMLDivElement | null>>>({})
+  const openingDescription = useRef<HTMLParagraphElement>(null)
   const hint = useRef<HTMLDivElement>(null)
   const glow = useRef<HTMLDivElement>(null)
   const sticky = useRef<HTMLDivElement>(null)
@@ -109,8 +95,12 @@ function PinnedHero() {
   useEffect(
     () =>
       heroProgress.subscribe((p) => {
+        const endingOpacity = overlayOpacity(p, 'camera')
+        if (openingDescription.current) {
+          openingDescription.current.style.opacity = String(overlayOpacity(p, 'transistor'))
+        }
         for (const { id } of COPY) {
-          const o = overlayOpacity(p, id)
+          const o = id === 'transistor' ? 1 - endingOpacity : endingOpacity
           const el = overlays.current[id]
           if (el) {
             el.style.opacity = String(o)
@@ -158,7 +148,7 @@ function PinnedHero() {
             style={{ opacity: overlayOpacity(0, s.id) }}
           >
             <div className={s.id === 'transistor' ? 'max-w-xl' : 'max-w-md'}>
-              <StageText stage={s} />
+              <StageText stage={s} bodyRef={(el) => { openingDescription.current = el }} />
               {s.action && (
                 <div ref={(el) => { actions.current[s.id] = el }} className="pointer-events-auto mt-8">{s.action}</div>
               )}

@@ -47,12 +47,9 @@ export function Box({ at: [x, y, w, h], color, label, group, dashed, size = 14 }
   )
 }
 
-/** A connection. The moving dashes show which way data flows. */
+/** A connection. Arrowheads show which way data moves. */
 export function Wire({ d, both }: { d: string; both?: boolean }) {
   return (
-    <g fill="none">
-      <path d={d} stroke="var(--color-text)" strokeOpacity={0.55} strokeWidth={1.4} markerEnd="url(#arrow)" markerStart={both ? 'url(#arrow)' : undefined} />
-      {!both && <path d={d} className="wire-flow" stroke="var(--color-brand-text)" strokeWidth={2} strokeDasharray="6 26" />}
-    </g>
+    <path d={d} fill="none" stroke="var(--color-text)" strokeOpacity={0.55} strokeWidth={1.4} markerEnd="url(#arrow)" markerStart={both ? 'url(#arrow)' : undefined} />
   )
 }

@@ -56,7 +56,6 @@ function ProjectCard({ project: p, near, wide }: { project: Project; near: boole
           {p.status}
         </p>}
         <h4 className="text-2xl font-medium tracking-tight">{p.name}</h4>
-        <p className="mt-1 text-text/85">{p.subtitle}</p>
         <p className="mt-4 max-w-[52ch] text-muted">{p.description}</p>
         {p.links.length > 0 && (
           <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">

@@ -8,14 +8,12 @@ export interface Project {
   readout: string
   accent: string
   links: { label: string; href: string | null }[]
-  /** What the 3D asset shows. */
-  asset: string
-  /** Set once the asset exists in scenes/projects. Otherwise the card shows a TODO. */
-  has3d?: boolean
-  /** Still shown instead of the 3D asset for reduced motion or no WebGL. */
-  poster?: string
-  /** A page in public/ shown in place of the 3D asset. Runs only once the card is near the viewport. */
+  /** Planned 3D asset, shown as a TODO until the card has something to show. */
+  asset?: string
+  /** A page in public/ shown on the card. Runs only once the card is near the viewport. */
   embed?: string
+  /** Still shown instead of the embed for reduced motion or no WebGL. */
+  poster?: string
 }
 
 export const PROJECTS: Project[] = [
@@ -29,9 +27,6 @@ export const PROJECTS: Project[] = [
     readout: '32 samples/px · 8 bounces',
     accent: '#D6E4FB',
     links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/TinyTracer' }],
-    asset: 'the chip, its demo scene and the light paths it traces',
-    has3d: true,
-    poster: 'tinytracer.webp',
   },
   {
     id: 'ethernet',
@@ -43,7 +38,6 @@ export const PROJECTS: Project[] = [
     readout: '10 Gb/s target · 64b/66b',
     accent: '#DDF5F1',
     links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/10G-Ethernet-Parser' }],
-    asset: 'connector streaming bits into a chip',
   },
   {
     id: 'dino',
@@ -59,7 +53,6 @@ export const PROJECTS: Project[] = [
       { label: 'SKY 25a', href: 'https://tinytapeout.com/chips/ttsky25a/tt_um_uwasic_dinogame' },
       { label: 'Source', href: 'https://github.com/UW-ASIC/Dino' },
     ],
-    asset: 'gate-level simulation of the chip',
     embed: 'dino-sim/index.html',
     poster: 'dino.webp',
   },

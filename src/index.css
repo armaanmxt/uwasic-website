@@ -90,3 +90,8 @@
   .hero-glow { background: radial-gradient(ellipse 80% 34% at 50% 34%, rgb(212 0 0 / 0.28), transparent 100%); }
   .hero-scrim { background: linear-gradient(to top, rgb(10 11 15 / 0.96) 36%, transparent 66%); }
 }
+
+/* Diagram wires: dashes run along each path in the direction data moves. */
+.wire-flow { animation: wire-flow 1.6s linear infinite; }
+@keyframes wire-flow { to { stroke-dashoffset: -32; } }
+@media (prefers-reduced-motion: reduce) { .wire-flow { display: none; } }

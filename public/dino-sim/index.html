@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dino Game chip simulator</title>
+<style>
+/* Values measured from uwasic.com (dark theme). */
+@font-face { font-family: 'Inter var'; src: url(inter-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+*, ::before, ::after { box-sizing: border-box; border: 0 solid rgb(229, 231, 235); }
+:root { color-scheme: dark; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+body { font: 16px/28.8px 'Inter var', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: rgb(203, 213, 225); }
+#demo { width: 100%; height: 100%; }
+#c { display: block; width: 100%; height: 100%; }
+#controls { position: absolute; margin: 0 20px; bottom: 0; background-color: rgba(0, 0, 0, .5); line-height: 1.4; }
+#speed { width: 200px; height: 16px; margin: 0; padding: 0; vertical-align: baseline; }
+#speed_display { display: inline-block; width: 50px; text-align: right; }
+select { font: 16px 'Inter var', ui-sans-serif, system-ui, sans-serif; color: inherit; background-color: rgb(59, 59, 59); margin: 0; padding: 0; height: 21.5px; border-radius: 0; }
+#circuit_info a { color: #fff; font-weight: 500; text-decoration: underline rgb(115, 115, 115); }
+</style>
+</head>
+<body>
+<div id=demo><canvas id=c width=1344 height=699></canvas><div id=controls><div>Speed:<div id=speed_display>2^0</div><input id=speed type=range min=-5 max=17 value=11 aria-label="Speed"></div><div>Show:
+<select id=show_select aria-label="Show"><option value=circuit+screen>circuit+screen</option><option value=screen>screen</option><option value=circuit>circuit</option></select></div><div>Circuit:
+<select id=circuit_select style=width:150px aria-label="Circuit"><option value=10_tt_um_uwasic_dinogame>Dino Game</option></select>
+<span id=circuit_info><a href="https://tinytapeout.com/runs/ttihp25a/tt_um_uwasic_dinogame" target="_blank" rel="noreferrer">project info</a></span></div></div></div>
+<script src=swissgl.js></script><script src=sim.js></script>
+<script>
+"use strict";
+// From uwasic.com, with two additions: frames are skipped while off screen, and
+// the first full screen is computed in a worker (see warmup.js).
+const $ = e => document.querySelector(e), canvas = $("#c"), glsl = SwissGL(canvas), ca_project = "10_tt_um_uwasic_dinogame";
+let sim, skip_n = 0, needBreak = !1, project, onScreen = true;
+new IntersectionObserver(([e]) => { onScreen = e.isIntersecting }).observe(canvas);
+async function init() { sim = await VGASimulator.init(glsl), await load_circuit(), glsl.loop(frame) }
+async function load_circuit() {
+  project = "10_tt_um_uwasic_dinogame";
+  const e = `gds/${project}.json`, t = await fetch(e), n = await t.json();
+  sim.load_circuit(n);
+  warmup({ ...n, wire_rects: [], wire_infos: [] });
+}
+function warmup(netlist) {
+  const worker = new Worker('warmup.js');
+  worker.onmessage = ({ data }) => {
+    worker.terminate();
+    new Uint8Array(sim.main.memory.buffer).set(new Uint8Array(data.memory));
+    sim.screen_row.set(data.row);
+    sim.ray = data.ray;
+    sim.tick = data.tick;
+    const full = glsl({}, { data: data.pixels, size: [W, H], tag: 'warmup' });
+    glsl({ full, FP: `full(UV)` }, sim.screen);
+  };
+  // Without a worker the simulator still runs, it just starts from black.
+  worker.onerror = () => worker.terminate();
+  worker.postMessage(netlist);
+}
+function updateStatus(e) {
+  if (project != ca_project) return;
+  let t = "copy the previous row";
+  e < 0 || e >= H ? t = "offscreen (skip)" : e == 0 ? t = "recall the starting row" : e == 4 ? t = "rule application + store the first row for the next frame" : e % 4 == 0 && (t = "apply CA rule")
+}
+function frame() {
+  if (!onScreen) return;
+  glsl.adjustCanvas();
+  const n = $("#speed").value, e = Math.pow(2, n);
+  if ($("#speed_display").textContent = "2^" + n, e >= 1) for (let t = 0; t < e && !needBreak; ++t) sim.step(updateStatus);
+  else skip_n <= 0 ? (sim.step(updateStatus), skip_n = 1 / e - 1) : skip_n--;
+  needBreak = !1;
+  const t = $("#show_select").value;
+  t == "circuit" ? sim.draw_circuit(e) : t == "screen" ? sim.draw_screen(e) : t == "circuit+screen" && (sim.draw_circuit(e), sim.draw_screen(e, .6))
+}
+init()
+</script>
+</body>
+</html>

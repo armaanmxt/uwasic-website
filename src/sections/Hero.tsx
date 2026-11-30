@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Button } from '../components/ui'
+import { hasWebGL } from '../lib/hasWebGL'
 import { heroProgress } from '../lib/heroProgress'
 import { useMediaQuery, useReducedMotion } from '../lib/useMediaQuery'
 import {
@@ -18,14 +19,6 @@ import { HeroPlaceholder } from './HeroPlaceholder'
 
 // Three.js is a separate chunk, so text and layout never wait for it.
 const HeroScene = lazy(() => import('../scenes/hero/HeroScene'))
-
-function hasWebGL() {
-  try {
-    return !!document.createElement('canvas').getContext('webgl2')
-  } catch {
-    return false
-  }
-}
 
 const COPY: { id: StageId; title: string; body: string; action?: ReactNode }[] = [
   {

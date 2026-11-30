@@ -8,8 +8,14 @@ export interface Project {
   readout: string
   accent: string
   links: { label: string; href: string | null }[]
-  /** What the step 4 3D asset will show. */
+  /** What the 3D asset shows. */
   asset: string
+  /** Set once the asset exists in scenes/projects. Otherwise the card shows a TODO. */
+  has3d?: boolean
+  /** Still shown instead of the 3D asset for reduced motion or no WebGL. */
+  poster?: string
+  /** A page in public/ shown in place of the 3D asset. Runs only once the card is near the viewport. */
+  embed?: string
 }
 
 export const PROJECTS: Project[] = [
@@ -23,7 +29,9 @@ export const PROJECTS: Project[] = [
     readout: '32 samples/px · 8 bounces',
     accent: '#D6E4FB',
     links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/TinyTracer' }],
-    asset: 'chip, rays and a reflective sphere',
+    asset: 'the chip, its demo scene and the light paths it traces',
+    has3d: true,
+    poster: 'tinytracer.webp',
   },
   {
     id: 'ethernet',
@@ -51,7 +59,9 @@ export const PROJECTS: Project[] = [
       { label: 'SKY 25a', href: 'https://tinytapeout.com/chips/ttsky25a/tt_um_uwasic_dinogame' },
       { label: 'Source', href: 'https://github.com/UW-ASIC/Dino' },
     ],
-    asset: 'voxel dino on a tiny screen',
+    asset: 'gate-level simulation of the chip',
+    embed: 'dino-sim/index.html',
+    poster: 'dino.webp',
   },
   {
     id: 'camera',

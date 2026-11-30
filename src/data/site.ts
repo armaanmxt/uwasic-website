@@ -1,9 +1,8 @@
-/** Site-wide links. A null href renders as a visible TODO tag instead of a dead link. */
+/** Site-wide links. */
 export const DISCORD_URL = 'https://discord.gg/rnfTvG9ckY'
 export const ONBOARDING_URL = 'https://docs.uwasic.com/s/onboarding'
 
-// TODO: real team email
-export const CONTACT_EMAIL: string | null = null
+export const CONTACT_EMAIL = 'uwasic.waterloo@gmail.com'
 
 export const SOCIALS: { label: string; href: string | null }[] = [
   { label: 'GitHub', href: 'https://github.com/UW-ASIC' },
@@ -24,3 +23,4 @@ export const SPONSORS = [
   { name: 'IEEE Solid-State Circuits Society', file: 'ieee-sscs.png', w: 420, h: 115, width: 190 },
   { name: 'IEEE', file: 'ieee.png', w: 304, h: 90, width: 146 },
 ]
+

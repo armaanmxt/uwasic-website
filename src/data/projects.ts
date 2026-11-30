@@ -1,4 +1,4 @@
-/** Add a project by appending an entry. `href: null` renders a visible TODO tag. */
+/** Add a project by appending an entry. `href: null` omits the link. */
 export interface Project {
   id: string
   name: string
@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
     id: 'ethernet',
     name: '10G Ethernet PCS',
     subtitle: 'The physical layer of our 10G Ethernet parser',
-    status: null, // TODO
+    status: null,
     description:
       'The physical coding sublayer for a 10G Ethernet design. On the receive side, a gearbox, block sync, descrambler and 64b/66b decoder recover the data before frame and IP parsing begin.',
     readout: '10 Gb/s target · 64b/66b',
@@ -87,7 +87,7 @@ export const PROJECTS: Project[] = [
     accent: '#FF5A4F',
     links: [
       { label: 'See it in the intro', href: '#camera' },
-      { label: 'Source', href: null },
     ],
   },
 ]
+

@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
     status: 'In Progress',
     description:
       'A chip design for a handheld camera. It takes raw pixels from an image sensor, reconstructs the color, drives a live preview, and moves the full frame to memory when you take a shot.',
-    accent: '#FF5A4F',
+    accent: '#DCDDF7',
     links: [
       { label: 'See it in the intro', href: '#camera' },
     ],

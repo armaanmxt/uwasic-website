@@ -25,7 +25,7 @@ export const OVERLAY_WINDOWS: Record<StageId, [number, number, number, number]> 
   camera: [0.88, 0.92, 2, 2],
 }
 
-/** The #camera link (from the Camera SoC card) lands here. */
+/** The #camera link (from the Camera ASIC card) lands here. */
 export const CAMERA_ANCHOR = 0.99
 
 /** Order of magnitude shown on the scale rail, as [progress, power of ten in metres]. */
@@ -123,8 +123,6 @@ export const RANGES = {
   rise: [0.33, 0.39],
   /** Individual cells melt into the slab tops. */
   cellsOut: [0.36, 0.4],
-  /** Sensor-to-screen pulses draw in. */
-  dataPath: [0.39, 0.42],
   /** Each block is highlighted in turn across this window. */
   blockTour: [0.42, 0.59],
   /** Package and leads rise under the die. */

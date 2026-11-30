@@ -14,21 +14,6 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
-    id: 'camera',
-    name: 'Camera SoC',
-    subtitle: 'A digital camera, from scratch',
-    status: 'In Progress',
-    description:
-      'The goal is a handheld camera with a live preview, a capture button and saved photos. Our chip takes raw pixels from an image sensor, reconstructs the color, drives the screen, and moves the full frame to memory when you take a shot.',
-    readout: '11 blocks, 1 planned · RISC-V core',
-    accent: '#FF5A4F',
-    links: [
-      { label: 'See it in the intro', href: '#camera' },
-      { label: 'Source', href: null },
-    ],
-    asset: 'mini camera model',
-  },
-  {
     id: 'tinytracer',
     name: 'TinyTracer',
     subtitle: 'Ray tracer ASIC',
@@ -69,15 +54,18 @@ export const PROJECTS: Project[] = [
     asset: 'voxel dino on a tiny screen',
   },
   {
-    id: 'opamp',
-    name: 'Two-stage op-amp',
-    subtitle: 'From our shared analog library',
-    status: 'Onboarding / In Progress',
+    id: 'camera',
+    name: 'Camera ASIC',
+    subtitle: 'A digital camera, from scratch',
+    status: 'In Progress',
     description:
-      'A Miller-compensated amplifier in SKY130. Scripts generate sized variants from a target bandwidth, slew rate and load, and members work on it in Xschem, ngspice, Magic and KLayout.',
-    readout: 'SKY130 · 1.8 V · 10 MHz GBW target',
-    accent: '#C8BFA0',
-    links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/AnalogLibrary' }],
-    asset: 'op-amp symbol extruding into a layout',
+      'A chip design for a handheld camera. It takes raw pixels from an image sensor, reconstructs the color, drives a live preview, and moves the full frame to memory when you take a shot.',
+    readout: '11 blocks, 1 planned · RISC-V core',
+    accent: '#FF5A4F',
+    links: [
+      { label: 'See it in the intro', href: '#camera' },
+      { label: 'Source', href: null },
+    ],
+    asset: 'mini camera model',
   },
 ]

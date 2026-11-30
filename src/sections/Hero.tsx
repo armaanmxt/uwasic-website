@@ -35,23 +35,23 @@ const COPY: { id: StageId; title: string; body: string; action?: ReactNode }[] =
   },
   {
     id: 'cells',
-    title: 'One transistor, then thousands.',
-    body: 'Transistors form standard cells, cells pack into rows, and rows become the functional blocks of a chip.',
+    title: 'Start with one transistor.',
+    body: 'New members learn how a hardware description becomes a circuit, and how engineers check it in simulation.',
   },
   {
     id: 'die',
-    title: 'Our current project: a camera, from scratch.',
-    body: 'Every block on the die has one job on the way from sensor to saved photo.',
+    title: 'Two teams: Digital and Analog.',
+    body: 'Digital writes and verifies RTL. Analog designs, simulates and lays out circuits at the transistor level.',
   },
   {
     id: 'board',
-    title: 'From die to board.',
-    body: 'The die goes into a package, and the package meets its sensor, memory, storage, buttons and screen.',
+    title: 'Many projects, one team.',
+    body: 'Ray tracing, 10G Ethernet, a game in silicon, imaging. You choose what to work on.',
   },
   {
     id: 'camera',
-    title: 'Sensor to silicon to screen. Built by students.',
-    body: 'The goal: a camera you can pick up and shoot with, built around a chip we designed.',
+    title: 'Real silicon, built by students.',
+    body: 'UWASIC is a student design team at the University of Waterloo dedicated to exploring the world of ASIC and FPGA development.',
     action: <Button href="#join">Join the team</Button>,
   },
 ]
@@ -162,7 +162,7 @@ function PinnedHero() {
         {/* Keeps the overlay text readable whatever the scene shows behind it. */}
         <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0" />
         {/* The canvas labels are visual only; this is the same content for screen readers. */}
-        <ul className="sr-only" aria-label="Camera SoC blocks">
+        <ul className="sr-only" aria-label="Camera ASIC blocks">
           {SOC_BLOCKS.map((b) => <li key={b.id}>{b.name}: {b.description}</li>)}
         </ul>
         <ul className="sr-only" aria-label="Parts on the board">

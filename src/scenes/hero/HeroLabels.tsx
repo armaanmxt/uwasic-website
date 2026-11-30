@@ -65,7 +65,7 @@ export function HeroLabels({ mobile }: { mobile: boolean }) {
       ))}
       <div ref={(el) => { dom.block = el }} className="absolute top-0 left-0 opacity-0 transition-opacity duration-150">
         <Leader ref={(el) => { dom.line = el }} />
-        <div ref={(el) => { dom.card = el }} className="absolute top-0 left-0 w-60 border border-line-strong bg-ink/95 px-3.5 py-3">
+        <div ref={(el) => { dom.card = el }} className="absolute top-0 left-0 w-max max-w-60 border border-line-strong bg-ink/95 px-3.5 py-3">
           <div className="flex items-center gap-2">
             <span ref={(el) => { dom.swatch = el }} className="size-2.5 shrink-0" />
             <p ref={(el) => { dom.name = el }} className="font-mono text-sm leading-snug" />
@@ -128,9 +128,12 @@ export function LabelProjector() {
     if (shownId !== id || !name.textContent) {
       shownId = id
       name.textContent = block ? block.name : part!.label
-      desc.textContent = block ? block.description : part!.connection
       swatch.style.background = block ? block.color : SOC_BLOCKS.find((b) => b.id === part!.traces[0].block)!.color
     }
+    // Scrolling only names things. Descriptions appear when a block is hovered.
+    const detail = block && heroState.hovered === block.id ? block.description : ''
+    if (desc.textContent !== detail) desc.textContent = detail
+    desc.style.display = detail ? '' : 'none'
     const [px, py] = project(...anchor)
     root.style.transform = `translate(${px}px, ${py}px)`
     // In the clear strip above the tilted die.

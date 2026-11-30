@@ -26,7 +26,7 @@ export const PROJECTS: Project[] = [
     id: 'pam4',
     team: 'analog',
     name: 'PAM4 SerDes',
-    subtitle: 'A serial link with two bits per symbol',
+    subtitle: 'Four-level serial signaling',
     status: 'In Progress',
     description:
       'An open-source transmitter and receiver that signal on four voltage levels. Every block has a Verilog-A model, and the full link ran with 0 bit errors in 22 simulated 64-bit words. Two blocks are still ideal placeholders, and transistor sizing comes next.',
@@ -37,7 +37,7 @@ export const PROJECTS: Project[] = [
     id: 'mvm',
     team: 'analog',
     name: 'Matrix-Vector Multiplier',
-    subtitle: 'Multiplying a matrix with currents',
+    subtitle: 'Analog matrix computation',
     status: null,
     description:
       'DACs turn the input vector into voltages, programmable resistors hold the matrix, and the currents add up on their own along each row. Transimpedance amplifiers and ADCs read the answer back. Schematics so far include an 8-bit segmented DAC, a current multiplier and a bit cell.',
@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
     id: 'tinytracer',
     team: 'digital',
     name: 'TinyTracer',
-    subtitle: 'Ray tracer ASIC',
+    subtitle: 'Hardware ray tracing',
     status: 'In Progress',
     description:
       'Takes a 3D scene over UART, traces it one pixel at a time and streams the image back. An ALU, a multiplier and a CORDIC unit do the math in 16-bit fixed point.',
@@ -59,7 +59,7 @@ export const PROJECTS: Project[] = [
     id: 'ethernet',
     team: 'digital',
     name: '10G Ethernet PCS',
-    subtitle: 'The physical layer of our 10G Ethernet parser',
+    subtitle: 'Ethernet physical-layer coding',
     status: 'In Progress',
     description:
       'The physical coding sublayer for a 10G Ethernet design. On the receive side, a gearbox, block sync, descrambler and 64b/66b decoder recover the data before frame and IP parsing begin.',
@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
     id: 'camera',
     team: 'digital',
     name: 'Camera ASIC',
-    subtitle: 'A digital camera, from scratch',
+    subtitle: 'Image capture and processing',
     status: 'In Progress',
     description:
       'A chip design for a handheld camera. It takes raw pixels from an image sensor, reconstructs the color, drives a live preview, and moves the full frame to memory when you take a shot.',
@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
     id: 'dino',
     team: 'digital',
     name: 'Dino Game',
-    subtitle: 'A browser classic, in silicon',
+    subtitle: 'VGA game implemented in hardware',
     status: null,
     description:
       'A Chrome-dino-style runner built in hardware and taped out on runs ttihp25a and ttsky25a. In our spring 2026 bring-up, the SKY25a chip drove VGA video, kept score, switched between day and night, and played itself.',

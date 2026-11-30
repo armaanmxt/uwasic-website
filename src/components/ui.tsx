@@ -1,14 +1,5 @@
 import type { ReactNode } from 'react'
 
-/** Visible marker for content that still has to be filled in. */
-export function Todo({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-block border border-dashed border-todo/60 px-1.5 py-0.5 font-mono text-xs text-todo">
-      TODO: {children}
-    </span>
-  )
-}
-
 export function SectionHeader({ index, title, children }: { index: string; title: string; children?: ReactNode }) {
   return (
     <header className="mb-10 border-t border-line pt-5 md:mb-14">
@@ -49,9 +40,9 @@ export function Button({ href, variant = 'solid', children }: { href: string; va
   )
 }
 
-/** A text link, or a visible TODO tag while the URL is missing. */
-export function LinkOrTodo({ href, label }: { href: string | null; label: string }) {
-  if (!href) return <Todo>{label} link</Todo>
+/** A text link, omitted when the URL is missing. */
+export function OptionalLink({ href, label }: { href: string | null; label: string }) {
+  if (!href) return null
   const external = href.startsWith('http')
   return (
     <a
@@ -63,3 +54,4 @@ export function LinkOrTodo({ href, label }: { href: string | null; label: string
     </a>
   )
 }
+

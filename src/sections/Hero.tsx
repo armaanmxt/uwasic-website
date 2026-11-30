@@ -7,10 +7,8 @@ import { useMediaQuery, useReducedMotion } from '../lib/useMediaQuery'
 import {
   CAMERA_ANCHOR,
   HERO_LENGTH,
-  SCALE_LABELS,
   overlayOpacity,
   range,
-  scalePower,
   type StageId,
 } from '../scenes/hero/scrollTimeline'
 import { BOARD_PARTS } from '../data/boardParts'
@@ -87,7 +85,6 @@ function PinnedHero() {
   const section = useRef<HTMLElement>(null)
   const overlays = useRef<Partial<Record<StageId, HTMLDivElement | null>>>({})
   const actions = useRef<Partial<Record<StageId, HTMLDivElement | null>>>({})
-  const marker = useRef<HTMLDivElement>(null)
   const hint = useRef<HTMLDivElement>(null)
   const glow = useRef<HTMLDivElement>(null)
   const sticky = useRef<HTMLDivElement>(null)
@@ -126,16 +123,9 @@ function PinnedHero() {
         if (hint.current) {
           hint.current.style.opacity = String(Math.max(0, 1 - p / 0.06))
         }
-        const power = scalePower(p)
-        const first = SCALE_LABELS[0].power
-        const span = SCALE_LABELS[SCALE_LABELS.length - 1].power - first
-        if (marker.current) marker.current.style.top = `${(1 - (power - first) / span) * 100}%`
       }),
     [],
   )
-
-  const first = SCALE_LABELS[0].power
-  const span = SCALE_LABELS[SCALE_LABELS.length - 1].power - first
 
   return (
     <section ref={section} data-intro aria-label="Introduction" className="relative" style={{ height: `${length * 100}svh` }}>
@@ -158,22 +148,6 @@ function PinnedHero() {
         <ul className="sr-only" aria-label="Parts on the board">
           {BOARD_PARTS.map((b) => <li key={b.id}>{b.label}: {b.connection}</li>)}
         </ul>
-
-        {/* Scale rail: where this frame sits between a transistor and a camera. */}
-        <div aria-hidden="true" className="absolute top-24 right-10 bottom-24 hidden w-28 lg:block">
-          <div className="absolute inset-y-0 right-0 w-px bg-line-strong" />
-          {SCALE_LABELS.map((s) => (
-            <div
-              key={s.label}
-              className="readout absolute right-0 flex -translate-y-1/2 items-center gap-2 whitespace-nowrap"
-              style={{ top: `${(1 - (s.power - first) / span) * 100}%` }}
-            >
-              <span>10<sup>{s.power}</sup> m, {s.label}</span>
-              <span className="h-px w-3 bg-line-strong" />
-            </div>
-          ))}
-          <div ref={marker} className="absolute -right-1 size-2.25 -translate-y-1/2 bg-brand" />
-        </div>
 
         {COPY.map((s) => (
           <div

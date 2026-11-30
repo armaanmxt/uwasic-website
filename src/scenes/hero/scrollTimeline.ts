@@ -31,7 +31,7 @@ export const OVERLAY_WINDOWS: Record<StageId, [number, number, number, number]> 
 /** The #camera link (from the Camera ASIC card) lands here. */
 export const CAMERA_ANCHOR = 0.99
 
-/** Order of magnitude shown on the scale rail, as [progress, power of ten in metres]. */
+/** Order of magnitude for the no-WebGL illustration, as [progress, power of ten in metres]. */
 export const SCALE_KEYS: [number, number][] = [
   [0, -7],
   [0.2, -6],

@@ -102,8 +102,7 @@ export function LabelProjector() {
     root.style.transform = `translate(${px}px, ${py}px)`
     // In the clear strip above the tilted die.
     const wide = size.width >= 768
-    const railRoom = size.width >= 1024 ? 190 : 24
-    const left = wide ? Math.min(px + 40, size.width - railRoom - card.offsetWidth) : (size.width - card.offsetWidth) / 2
+    const left = wide ? Math.min(px + 40, size.width - 24 - card.offsetWidth) : (size.width - card.offsetWidth) / 2
     const top = wide ? 84 : 72
     const dx = left - px
     const dy = top - py

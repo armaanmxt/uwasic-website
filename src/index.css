@@ -82,7 +82,6 @@
 .hero-scrim {
   background:
     radial-gradient(ellipse 62% 75% at 0% 100%, rgb(10 11 15 / 0.92) 25%, transparent 100%),
-    linear-gradient(to left, rgb(10 11 15 / 0.75), transparent 20%),
     linear-gradient(to top, rgb(10 11 15 / 0.85), transparent 16%);
 }
 @media (max-width: 767px) {

@@ -34,7 +34,7 @@ const COPY: { id: StageId; title: string; body: string; action?: ReactNode }[] =
   {
     id: 'die',
     title: 'Two teams: Digital and Analog.',
-    body: 'Digital writes and verifies RTL. Analog designs, simulates and lays out circuits at the transistor level.',
+    body: 'Digital takes RTL through verification and physical design to an ASIC or FPGA. Analog designs, simulates and lays out its own circuits, transistor by transistor.',
   },
   {
     id: 'board',

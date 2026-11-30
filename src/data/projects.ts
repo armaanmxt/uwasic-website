@@ -1,4 +1,7 @@
-/** Add a project by appending an entry. `href: null` omits the link. */
+/**
+ * Cards appear in this order: in-progress projects first, then earlier-stage
+ * ones, then finished ones. `href: null` omits the link.
+ */
 export interface Project {
   id: string
   name: string
@@ -30,7 +33,7 @@ export const PROJECTS: Project[] = [
     id: 'ethernet',
     name: '10G Ethernet PCS',
     subtitle: 'The physical layer of our 10G Ethernet parser',
-    status: null,
+    status: 'In Progress',
     description:
       'The physical coding sublayer for a 10G Ethernet design. On the receive side, a gearbox, block sync, descrambler and 64b/66b decoder recover the data before frame and IP parsing begin.',
     readout: '10 Gb/s target · 64b/66b',
@@ -47,6 +50,19 @@ export const PROJECTS: Project[] = [
     readout: '56 Gb/s target · 28 GBd · ASAP7',
     accent: '#F7D8DC',
     links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/PAM4SerDes' }],
+  },
+  {
+    id: 'camera',
+    name: 'Camera ASIC',
+    subtitle: 'A digital camera, from scratch',
+    status: 'In Progress',
+    description:
+      'A chip design for a handheld camera. It takes raw pixels from an image sensor, reconstructs the color, drives a live preview, and moves the full frame to memory when you take a shot.',
+    readout: '11 blocks, 1 planned · RISC-V core',
+    accent: '#FF5A4F',
+    links: [
+      { label: 'See it in the intro', href: '#camera' },
+    ],
   },
   {
     id: 'mvm',
@@ -76,18 +92,4 @@ export const PROJECTS: Project[] = [
     embed: 'dino-sim/index.html',
     poster: 'dino.webp',
   },
-  {
-    id: 'camera',
-    name: 'Camera ASIC',
-    subtitle: 'A digital camera, from scratch',
-    status: 'In Progress',
-    description:
-      'A chip design for a handheld camera. It takes raw pixels from an image sensor, reconstructs the color, drives a live preview, and moves the full frame to memory when you take a shot.',
-    readout: '11 blocks, 1 planned · RISC-V core',
-    accent: '#FF5A4F',
-    links: [
-      { label: 'See it in the intro', href: '#camera' },
-    ],
-  },
 ]
-

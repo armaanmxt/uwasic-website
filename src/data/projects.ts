@@ -14,21 +14,6 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
-    id: 'camera',
-    name: 'Camera SoC',
-    subtitle: 'A digital camera, from scratch',
-    status: 'In Progress',
-    description:
-      'The goal is a handheld camera with a live preview, a capture button and saved photos. Our chip takes raw pixels from an image sensor, reconstructs the color, drives the screen, and moves the full frame to memory when you take a shot.',
-    readout: '11 blocks, 1 planned · RISC-V core',
-    accent: '#FF5A4F',
-    links: [
-      { label: 'See it in the intro', href: '#camera' },
-      { label: 'Source', href: null },
-    ],
-    asset: 'mini camera model',
-  },
-  {
     id: 'tinytracer',
     name: 'TinyTracer',
     subtitle: 'Ray tracer ASIC',
@@ -79,5 +64,20 @@ export const PROJECTS: Project[] = [
     accent: '#C8BFA0',
     links: [{ label: 'Source', href: 'https://github.com/UW-ASIC/AnalogLibrary' }],
     asset: 'op-amp symbol extruding into a layout',
+  },
+  {
+    id: 'camera',
+    name: 'Camera SoC',
+    subtitle: 'A digital camera, from scratch',
+    status: 'In Progress',
+    description:
+      'A chip design for a handheld camera. It takes raw pixels from an image sensor, reconstructs the color, drives a live preview, and moves the full frame to memory when you take a shot.',
+    readout: '11 blocks, 1 planned · RISC-V core',
+    accent: '#FF5A4F',
+    links: [
+      { label: 'See it in the intro', href: '#camera' },
+      { label: 'Source', href: null },
+    ],
+    asset: 'mini camera model',
   },
 ]

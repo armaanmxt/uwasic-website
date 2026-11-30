@@ -3,8 +3,11 @@
  * progress, 0 (top) to 1 (unpin). Change these without touching scene code.
  */
 
-/** Total scroll length of the hero, in viewport heights. */
-export const HERO_LENGTH = { desktop: 15, mobile: 10 }
+/**
+ * Total scroll length of the hero, in viewport heights. The last one is spent
+ * scrolling it off screen, so the animation runs over one less than this.
+ */
+export const HERO_LENGTH = { desktop: 11.5, mobile: 7.75 }
 
 export const STAGES = {
   transistor: { start: 0, end: 0.15 },

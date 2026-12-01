@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentType } from 'react'
+import { useState, type ComponentType } from 'react'
 import { OptionalLink, Section, SectionHeader } from '../components/ui'
 import { PROJECTS, type Project } from '../data/projects'
 import { TEAMS, type Team } from '../data/teams'
@@ -22,14 +22,14 @@ const DIAGRAMS: Record<string, ComponentType> = {
 }
 
 /** A live page. Reduced motion waits for a click, and no WebGL gets the still. */
-function Embed({ project: p, near }: { project: Project; near: boolean }) {
+function Embed({ project: p }: { project: Project }) {
   const still = useReducedMotion()
   const [webgl] = useState(hasWebGL)
   const [run, setRun] = useState(false)
   const base = import.meta.env.BASE_URL
 
-  if (webgl && (run || (near && !still))) {
-    return <iframe src={base + p.embed} title={`${p.name} chip simulator`} className="absolute inset-0 h-full w-full" />
+  if (webgl && (run || !still)) {
+    return <iframe src={base + p.embed} title={`${p.name} chip simulator`} loading="lazy" className="absolute inset-0 h-full w-full" />
   }
   return (
     <>
@@ -43,72 +43,92 @@ function Embed({ project: p, near }: { project: Project; near: boolean }) {
   )
 }
 
-function ProjectCard({ project: p, near, wide }: { project: Project; near: boolean; wide: boolean }) {
+function ProjectDetail({ project: p }: { project: Project }) {
   const Diagram = DIAGRAMS[p.id]
   return (
-    <li className={`flex flex-col border border-line bg-panel ${wide ? 'lg:col-span-2 lg:flex-row' : ''}`}>
-      {(Diagram || p.embed) && <div className={`relative flex h-64 items-center justify-center overflow-hidden border-b border-line md:aspect-[602/313] md:h-auto ${wide ? 'lg:w-1/2 lg:shrink-0 lg:self-start lg:border-r' : ''}`}>
-        {Diagram ? <Diagram /> : <Embed project={p} near={near} />}
-      </div>}
-      <div className="flex grow flex-col p-6">
-        {p.status && <p className="mb-4 flex items-center gap-2 font-mono text-xs text-text">
-          <span className="size-2 shrink-0" style={{ background: p.accent }} />
-          {p.status}
-        </p>}
-        <h4 className="text-2xl font-medium tracking-tight">{p.name}</h4>
-        <p className="mt-4 max-w-[52ch] text-muted">{p.description}</p>
+    <article id="project-detail" aria-labelledby="selected-project-title" className="min-w-0 border border-line bg-panel">
+      <div className="px-5 py-5 md:px-7 md:py-6">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
+          <h3 id="selected-project-title" className="text-xl font-medium tracking-tight md:text-2xl">{p.name}</h3>
+          {p.status && (
+            <span className="inline-flex items-center gap-2 font-mono text-xs text-muted">
+              <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: p.accent }} />
+              {p.status}
+            </span>
+          )}
+        </div>
+        <p className="mt-3 max-w-[64ch] text-sm leading-relaxed text-muted md:text-base">{p.description}</p>
         {p.links.length > 0 && (
-          <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
+          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
             {p.links.map((l) => <OptionalLink key={l.label} {...l} />)}
           </div>
         )}
       </div>
-    </li>
+      {(Diagram || p.embed) && (
+        <div className="border-t border-line bg-ink/55 px-2 sm:px-4">
+          <div className="relative mx-auto flex aspect-[480/250] max-w-[34rem] items-center justify-center overflow-hidden">
+            {Diagram ? <Diagram /> : <Embed project={p} />}
+          </div>
+        </div>
+      )}
+    </article>
   )
 }
 
-/** Analog first. Headings use each team's color, as in the Teams section. */
 const GROUPS: Team['id'][] = ['analog', 'digital']
 
-function ProjectGroup({ id, near }: { id: Team['id']; near: boolean }) {
-  const team = TEAMS.find((t) => t.id === id)!
-  const projects = PROJECTS.filter((p) => p.team === id)
-  return (
-    <div className="mt-14 first:mt-0">
-      <h3 className="mb-5 flex items-center gap-5 text-2xl font-medium tracking-tight md:text-3xl" style={{ color: team.accent }}>
-        {team.name}
-        <span aria-hidden="true" className="h-px grow bg-line" />
-      </h3>
-      {/* Two per row, so diagrams stay readable. An odd last card lies on its side. */}
-      <ul className="grid gap-5 lg:grid-cols-2">
-        {projects.map((p, i) => (
-          <ProjectCard key={p.id} project={p} near={near} wide={projects.length % 2 === 1 && i === projects.length - 1} />
-        ))}
-      </ul>
-    </div>
-  )
-}
-
 export function Projects() {
-  const list = useRef<HTMLDivElement>(null)
-  const [near, setNear] = useState(false)
-
-  // Embeds load only when the cards are about to scroll into view.
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return
-      setNear(true)
-      io.disconnect()
-    }, { rootMargin: '300px' })
-    io.observe(list.current!)
-    return () => io.disconnect()
-  }, [])
+  const [selected, setSelected] = useState(() => PROJECTS.find((project) => project.team === 'digital') ?? PROJECTS[0])
+  const team = TEAMS.find((t) => t.id === selected.team)!
+  const projects = PROJECTS.filter((p) => p.team === team.id)
 
   return (
     <Section id="projects">
       <SectionHeader title="Projects" />
-      <div ref={list}>
-        {GROUPS.map((id) => <ProjectGroup key={id} id={id} near={near} />)}
+      <div className="grid items-start gap-5 md:grid-cols-[minmax(12rem,0.85fr)_minmax(0,2fr)] md:gap-8">
+        <div>
+          <div role="group" aria-label="Project team" className="grid grid-cols-2 gap-2">
+            {GROUPS.map((id) => {
+              const group = TEAMS.find((item) => item.id === id)!
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={id === team.id}
+                  aria-controls="project-list"
+                  onClick={() => {
+                    if (id !== team.id) setSelected(PROJECTS.find((p) => p.team === id)!)
+                  }}
+                  className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-sm border border-line-strong bg-ink px-2 text-sm font-medium text-muted hover:bg-panel hover:text-text aria-pressed:border-muted/60 aria-pressed:bg-line/70 aria-pressed:text-text"
+                >
+                  <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: group.accent }} />
+                  {group.name}
+                </button>
+              )
+            })}
+          </div>
+          <ul id="project-list" aria-label={`${team.name} projects`} className="mt-3 divide-y divide-line border-y border-line">
+            {projects.map((p) => {
+              const active = selected.id === p.id
+              return (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    aria-controls="project-detail"
+                    onClick={() => setSelected(p)}
+                    style={{ borderLeftColor: active ? team.accent : 'transparent' }}
+                    className="flex min-h-12 w-full cursor-pointer items-center justify-between gap-2 border-l-2 px-3 py-2 text-left text-sm text-muted hover:text-text aria-pressed:bg-panel aria-pressed:font-medium aria-pressed:text-text md:text-base"
+                  >
+                    {p.name}
+                    {active && <span aria-hidden="true" className="shrink-0 text-xs">→</span>}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+        <ProjectDetail key={selected.id} project={selected} />
       </div>
     </Section>
   )
